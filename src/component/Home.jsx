@@ -41,7 +41,7 @@ const Home = () => {
             
             <div className={Styles.features}>
                 <div className={Styles.container}>
-                    <h2 className={Styles.sectionTitle}>Why Choose Petro-MIS?</h2>
+                    <h2 className={Styles.sectionTitle}>Why Choose BizPulse?</h2>
                     <div className={Styles.featureGrid}>
                         <div className={Styles.featureCard}>
                             <div className={Styles.icon}>⛽</div>
@@ -94,7 +94,7 @@ const Home = () => {
             <div className={Styles.cta}>
                 <div className={Styles.container}>
                     <h2>Ready to Transform Your Business?</h2>
-                    <p>Join thousands of businesses using Petro-MIS to manage multiple operations efficiently.</p>
+                    <p>Join thousands of businesses using BizPulse to manage multiple operations efficiently.</p>
                     <button className={Styles.ctaBtn} onClick={handleGetStarted}>Start Free Trial</button>
                 </div>
             </div>

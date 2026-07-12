@@ -12,6 +12,25 @@
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
   --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --transition-speed: 0.3s;
+  --sidebar-width: 260px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --sidebar-width: 60px;
+  }
 }
 
 :root[data-theme="dark"] {
@@ -60,15 +79,15 @@ body {
 
 .main-content {
   flex: 1;
-  margin-left: 250px;
+  margin-left: var(--sidebar-width);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  width: calc(100% - 250px);
+  width: calc(100% - var(--sidebar-width));
   position: relative;
   z-index: 1;
   background-color: var(--bg-content);
-  transition: background-color var(--transition-speed) ease, margin-left var(--transition-speed) ease;
+  transition: background-color var(--transition-speed) ease, margin-left var(--transition-speed) ease, width var(--transition-speed) ease;
 }
 
 /* ==========================================

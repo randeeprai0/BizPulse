@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Styles from '../styles/Profile.module.css'
+import { signOut } from 'firebase/auth'
+import { auth } from '../firebase'
 
 const Profile = () => {
     const navigate = useNavigate();
@@ -79,11 +81,17 @@ const Profile = () => {
         }
     }, []);
 
-    const handleLogout = () => {
-        localStorage.removeItem('isLoggedIn');
-        localStorage.removeItem('userEmail');
-        localStorage.removeItem('userData');
-        navigate('/Login');
+    const handleLogout = async () => {
+        try {
+            await signOut(auth);
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userData');
+            navigate('/Login');
+        } catch (error) {
+            console.error('Logout error:', error);
+            alert('Logout failed: ' + error.message);
+        }
     };
 
     const handleEditProfile = () => {

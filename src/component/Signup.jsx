@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Styles from '../styles/Signup.module.css'
+import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { doc, setDoc } from 'firebase/firestore'
+import { auth, db } from '../firebase'
 
 const Signup = () => {
     const navigate = useNavigate();
@@ -88,15 +91,18 @@ const Signup = () => {
         
         setIsLoading(true);
         
-        // Simulate signup process
-        setTimeout(() => {
-            // Generate unique user ID
-            const uniqueUserId = Date.now().toString() + Math.random().toString(36).substr(2, 9);
+        try {
+            // 1. Create user in Firebase Auth
+            const userCredential = await createUserWithEmailAndPassword(
+                auth,
+                formData.email,
+                formData.password
+            );
             
-            // Store user data with unique ID
-            const userData = {
-                id: uniqueUserId,
-                userId: uniqueUserId,
+            const user = userCredential.user;
+            
+            // 2. Save user profile in Firestore
+            const userProfile = {
                 name: `${formData.firstName} ${formData.lastName}`,
                 email: formData.email,
                 phone: formData.phone,
@@ -107,31 +113,49 @@ const Signup = () => {
                 lastLogin: new Date().toLocaleString()
             };
             
-            // Debug logging
-            console.log('Signup - User Data:', userData);
-            console.log('Signup - Business Name:', formData.businessName);
-            console.log('Signup - Business Type:', formData.businessType);
+            await setDoc(doc(db, 'users', user.uid), userProfile);
             
-            // Save to registered users list
-            const existingUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-            existingUsers.push(userData);
-            localStorage.setItem('registeredUsers', JSON.stringify(existingUsers));
-            
-            // Store current session
+            // 3. Store locally for immediate app use
+            const userData = {
+                id: user.uid,
+                userId: user.uid,
+                ...userProfile
+            };
             localStorage.setItem('userData', JSON.stringify(userData));
             localStorage.setItem('isLoggedIn', 'true');
             localStorage.setItem('userEmail', formData.email);
             
-            // Verify storage
-            console.log('Signup - Stored userData:', JSON.parse(localStorage.getItem('userData')));
+            console.log('Signup - Stored userData:', userData);
             
             // Clear any existing data for fresh start
-            clearAllDataForNewUser(uniqueUserId);
+            clearAllDataForNewUser(user.uid);
             
             // Redirect to dashboard
-            navigate('/dashboard');
+            const getDashboardPath = (type) => {
+                switch (type) {
+                    case 'restaurant': return '/restaurant-dashboard';
+                    case 'retail': return '/retail-dashboard';
+                    case 'service': return '/service-dashboard';
+                    default: return '/dashboard';
+                }
+            };
+            navigate(getDashboardPath(formData.businessType));
+        } catch (error) {
+            console.error('Signup error:', error);
+            let message = 'Signup failed. Please try again.';
+            if (error.code === 'auth/email-already-in-use') {
+                message = 'This email is already registered.';
+            } else if (error.code === 'auth/invalid-email') {
+                message = 'Invalid email address.';
+            } else if (error.code === 'auth/weak-password') {
+                message = 'Password is too weak.';
+            } else if (error.message) {
+                message = error.message;
+            }
+            alert(message);
+        } finally {
             setIsLoading(false);
-        }, 2000);
+        }
     };
 
     const clearAllDataForNewUser = (userId) => {

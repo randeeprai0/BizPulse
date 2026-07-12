@@ -5,39 +5,73 @@ const Transactions = () => {
     const [transactions, setTransactions] = useState([]);
     const [filter, setFilter] = useState('all'); // 'all', 'sales', 'stock'
     const [dateFilter, setDateFilter] = useState('all'); // 'all', 'today', 'week', 'month'
+    const [userBusiness, setUserBusiness] = useState('');
+    const [userId, setUserId] = useState('');
+
+    useEffect(() => {
+        const userData = localStorage.getItem('userData');
+        if (userData) {
+            const parsedData = JSON.parse(userData);
+            setUserBusiness(parsedData.businessType);
+            setUserId(parsedData.id || parsedData.userId);
+        }
+    }, []);
 
     useEffect(() => {
         loadTransactions();
-    }, [filter, dateFilter]);
+    }, [filter, dateFilter, userBusiness, userId]);
 
     const loadTransactions = () => {
-        // Load sales data
-        const sales = JSON.parse(localStorage.getItem('salesData') || '[]');
-        const stockTrans = JSON.parse(localStorage.getItem('stockTransactions') || '[]');
+        const userData = localStorage.getItem('userData');
+        const currentUserId = userData ? JSON.parse(userData).id || JSON.parse(userData).userId : '';
+
+        // Load sales data - filter by user
+        const sales = JSON.parse(localStorage.getItem('salesData') || '[]').filter(s => !s.userId || s.userId === currentUserId);
+        const stockTrans = JSON.parse(localStorage.getItem('stockTransactions') || '[]').filter(s => !s.userId || s.userId === currentUserId);
 
         // Convert sales to transactions
-        const salesTransactions = sales.map(sale => ({
-            id: sale.id,
-            date: sale.date,
-            time: new Date(sale.timestamp || sale.date).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
-            type: 'Sales',
-            category: 'Fuel Sales',
-            amount: parseFloat(sale.totalSales || 0),
-            details: `Petrol: ₹${sale.petrolSales || 0}, Diesel: ₹${sale.dieselSales || 0}, CNG: ₹${sale.cngSales || 0}`,
-            timestamp: new Date(sale.timestamp || sale.date).getTime()
-        }));
+        const salesTransactions = sales.map(sale => {
+            let categoryText = 'Fuel Sales';
+            let detailsText = `Petrol: ₹${sale.petrolSales || 0}, Diesel: ₹${sale.dieselSales || 0}, CNG: ₹${sale.cngSales || 0}`;
+            
+            if (userBusiness === 'restaurant') {
+                categoryText = 'Food Orders';
+                detailsText = `Orders recorded. Total amount: ₹${sale.totalSales || 0}`;
+            } else if (userBusiness === 'retail') {
+                categoryText = 'Product Sales';
+                detailsText = `Product transaction. Total amount: ₹${sale.totalSales || 0}`;
+            } else if (userBusiness === 'service') {
+                categoryText = 'Service Jobs';
+                detailsText = `Services billed. Total amount: ₹${sale.totalSales || 0}`;
+            }
+            
+            return {
+                id: sale.id,
+                date: sale.date,
+                time: new Date(sale.timestamp || sale.date).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+                type: 'Sales',
+                category: categoryText,
+                amount: parseFloat(sale.totalSales || 0),
+                details: detailsText,
+                timestamp: new Date(sale.timestamp || sale.date).getTime()
+            };
+        });
 
         // Convert stock transactions
-        const stockTransactions = stockTrans.map(trans => ({
-            id: trans.id,
-            date: trans.date,
-            time: trans.time,
-            type: 'Stock',
-            category: trans.action === 'add' ? 'Purchase' : 'Adjustment',
-            amount: trans.quantity,
-            details: `${trans.fuelType} - ${trans.supplier}`,
-            timestamp: trans.id
-        }));
+        const stockTransactions = stockTrans.map(trans => {
+            const unitText = (userBusiness === 'retail' || userBusiness === 'service' || userBusiness === 'restaurant') ? ' Units' : 'L';
+            return {
+                id: trans.id,
+                date: trans.date,
+                time: trans.time,
+                type: 'Stock',
+                category: trans.action === 'add' ? 'Purchase' : 'Adjustment',
+                amount: trans.quantity,
+                unit: unitText,
+                details: `${trans.fuelType} - ${trans.supplier}`,
+                timestamp: trans.id
+            };
+        });
 
         // Combine and filter
         let combined = [...salesTransactions, ...stockTransactions];
@@ -102,7 +136,9 @@ const Transactions = () => {
                         <div className={Styles.cardIcon}>📦</div>
                         <div className={Styles.cardContent}>
                             <h3>Stock Purchased</h3>
-                            <p className={Styles.cardValue}>{getTotalStock().toFixed(0)}L</p>
+                            <p className={Styles.cardValue}>
+                                {getTotalStock().toFixed(0)} {userBusiness === 'retail' || userBusiness === 'service' || userBusiness === 'restaurant' ? 'Units' : 'L'}
+                            </p>
                             <span className={Styles.cardLabel}>Total quantity</span>
                         </div>
                     </div>
@@ -164,7 +200,7 @@ const Transactions = () => {
                                             </td>
                                             <td>{trans.category}</td>
                                             <td className={Styles.amount}>
-                                                {trans.type === 'Sales' ? `₹${trans.amount.toFixed(2)}` : `${trans.amount}L`}
+                                                {trans.type === 'Sales' ? `₹${trans.amount.toFixed(2)}` : `${trans.amount}${trans.unit || 'L'}`}
                                             </td>
                                             <td className={Styles.details}>{trans.details}</td>
                                         </tr>

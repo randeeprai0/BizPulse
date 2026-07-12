@@ -30,7 +30,7 @@ const SideBar = () => {
     return (
         <div className={Styles.sidebar}>
             <div className={Styles.logo}>
-                <h2>Petro-MIS</h2>
+                <h2>BizPulse</h2>
             </div>
             <nav className={Styles.nav}>
                 <ul className={Styles.menuList}>

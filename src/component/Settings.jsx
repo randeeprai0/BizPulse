@@ -59,7 +59,7 @@ const Settings = () => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `petro-mis-backup-${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `bizpulse-backup-${new Date().toISOString().split('T')[0]}.json`;
         a.click();
     };
 

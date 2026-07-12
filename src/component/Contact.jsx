@@ -20,7 +20,7 @@ const Contact = () => {
                         </div>
                         <div className={Styles.infoItem}>
                             <h3>📧 Email</h3>
-                            <p>info@petro-mis.com</p>
+                            <p>info@bizpulse.com</p>
                         </div>
                         <div className={Styles.infoItem}>
                             <h3>🕐 Business Hours</h3>

@@ -1,5 +1,5 @@
 .sidebar {
-  width: 280px;
+  width: var(--sidebar-width);
   height: 100vh;
   background: linear-gradient(180deg, #1e3c72 0%, #2a475e 100%);
   color: white;
@@ -285,10 +285,6 @@
 
 /* Responsive Design */
 @media (max-width: 1024px) {
-  .sidebar {
-    width: 260px;
-  }
-  
   .sidebarHeader {
     padding: 1.5rem 1rem;
   }
@@ -308,52 +304,26 @@
 }
 
 @media (max-width: 768px) {
-  .sidebar {
-    width: 240px;
-  }
-  
   .sidebarHeader {
-    padding: 1rem 0.75rem;
+    padding: 1rem 0.5rem;
+    text-align: center;
   }
   
   .sidebarHeader h3 {
-    font-size: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
   }
   
   .businessType {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.8rem;
+    justify-content: center;
+    padding: 0.5rem;
+    font-size: 0; /* Hide business type text, only show icon */
   }
   
-  .navItem {
-    padding: 0.75rem 1rem;
+  .businessType span {
+    font-size: 1rem;
   }
-  
-  .navIcon {
-    font-size: 1.25rem;
-    margin-right: 0.75rem;
-  }
-  
-  .navText {
-    font-size: 0.875rem;
-  }
-  
-  .sidebarFooter {
-    padding: 1rem;
-  }
-  
-  .userAvatar {
-    width: 40px;
-    height: 40px;
-    font-size: 1.25rem;
-  }
-}
 
-@media (max-width: 480px) {
-  .sidebar {
-    width: 200px;
-  }
-  
   .navText {
     display: none;
   }
@@ -366,5 +336,26 @@
   .navIcon {
     margin-right: 0;
     font-size: 1.5rem;
+  }
+  
+  .sidebarFooter {
+    padding: 0.5rem;
+    justify-content: center;
+  }
+  
+  .userInfo {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  
+  .userDetails {
+    display: none;
+  }
+  
+  .userAvatar {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
   }
 }

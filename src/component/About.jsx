@@ -17,8 +17,8 @@ function About() {
         <div className={Styles.about}>
             <div className={Styles.container}>
                 <div className={Styles.hero}>
-                    <h1>About Petro-MIS</h1>
-                    <p className={Styles.tagline}>Empowering Petrol Pump Businesses with Smart Management Solutions</p>
+                    <h1>About BizPulse</h1>
+                    <p className={Styles.tagline}>Empowering All Businesses with Smart Management Solutions</p>
                 </div>
 
                 <div className={Styles.content}>
@@ -72,10 +72,10 @@ function About() {
                         <div className={Styles.sectionIcon}>👥</div>
                         <h2>Who We Serve</h2>
                         <p>
-                            Petro-MIS is designed for petrol pump owners, managers, and operators who want to 
-                            streamline their daily operations, reduce manual work, and gain better visibility 
-                            into their business performance. Whether you run a single pump or multiple locations, 
-                            our platform scales with your needs.
+                            BizPulse is designed for business owners, managers, and operators who want to
+                            streamline their daily operations, reduce manual work, and gain better visibility
+                            into their business performance. Whether you run a petrol pump, restaurant, retail
+                            store, or service center, our platform scales with your needs.
                         </p>
                     </section>
 
@@ -92,7 +92,7 @@ function About() {
 
                 <div className={Styles.cta}>
                     <h2>Ready to Transform Your Business?</h2>
-                    <p>Join hundreds of petrol pump owners who trust Petro-MIS for their daily operations</p>
+                    <p>Join hundreds of business owners who trust BizPulse for their daily operations</p>
                     <button className={Styles.ctaButton} onClick={handleGetStarted}>Get Started Today</button>
                 </div>
             </div>

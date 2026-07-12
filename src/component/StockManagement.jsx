@@ -20,6 +20,53 @@ const StockManagement = () => {
         newReorderLevel: ''
     });
 
+    const getLabels = () => {
+        if (userBusiness === 'retail' || userBusiness === 'restaurant') {
+            return {
+                title: 'Inventory Management',
+                itemLabel: 'Product / Item Name',
+                qtyLabel: 'Quantity (Units)',
+                priceLabel: 'Price per Unit (₹)',
+                capacityTitle: '⚙️ Inventory Threshold Settings',
+                capacityBtn: '⚙️ Inventory Settings',
+                updateCapacityBtn: '🔄 Update Inventory Thresholds',
+                unit: ' Units',
+                capacityLabel: 'Max Stock Limit',
+                minLabel: 'Min Alert Level',
+                reorderLabel: 'Reorder Threshold'
+            };
+        } else if (userBusiness === 'service') {
+            return {
+                title: 'Parts & Stock Management',
+                itemLabel: 'Part / Material Name',
+                qtyLabel: 'Quantity (Units)',
+                priceLabel: 'Price per Unit (₹)',
+                capacityTitle: '⚙️ Parts Threshold Settings',
+                capacityBtn: '⚙️ Stock Settings',
+                updateCapacityBtn: '🔄 Update Stock Thresholds',
+                unit: ' Units',
+                capacityLabel: 'Max Stock Limit',
+                minLabel: 'Min Alert Level',
+                reorderLabel: 'Reorder Threshold'
+            };
+        } else {
+            return {
+                title: 'Stock Management',
+                itemLabel: 'Fuel Type',
+                qtyLabel: 'Quantity (Liters)',
+                priceLabel: 'Price per Liter (₹)',
+                capacityTitle: '⚙️ Tank Capacity Settings',
+                capacityBtn: '⚙️ Tank Settings',
+                updateCapacityBtn: '🔄 Update Tank Capacity',
+                unit: 'L',
+                capacityLabel: 'Max Capacity',
+                minLabel: 'Min Level',
+                reorderLabel: 'Reorder Level'
+            };
+        }
+    };
+    const labels = getLabels();
+
     useEffect(() => {
         const userData = localStorage.getItem('userData');
         if (userData) {
@@ -29,6 +76,19 @@ const StockManagement = () => {
 
         loadStockData();
     }, []);
+
+    useEffect(() => {
+        if (stockData.length > 0) {
+            setStockForm(prev => ({
+                ...prev,
+                fuelType: stockData[0].fuelType.toLowerCase()
+            }));
+            setCapacityForm(prev => ({
+                ...prev,
+                fuelType: stockData[0].fuelType.toLowerCase()
+            }));
+        }
+    }, [stockData]);
 
     const loadStockData = () => {
         // Get current user data
@@ -54,11 +114,69 @@ const StockManagement = () => {
                     
                     // Try to get from user data
                     const userData = localStorage.getItem('userData');
+                    let businessType = 'petrol-pump';
                     if (userData) {
                         const parsedData = JSON.parse(userData);
+                        businessType = parsedData.businessType;
                         if (parsedData.defaultStockConfig) {
                             return parsedData.defaultStockConfig;
                         }
+                    }
+                    
+                    if (businessType === 'retail') {
+                        return [
+                            {
+                                fuelType: 'Laptops',
+                                currentStock: 15,
+                                minStock: 5,
+                                maxStock: 50,
+                                reorderLevel: 10,
+                                pricePerLiter: 45000.00
+                            },
+                            {
+                                fuelType: 'Smartphones',
+                                currentStock: 25,
+                                minStock: 10,
+                                maxStock: 80,
+                                reorderLevel: 15,
+                                pricePerLiter: 25000.00
+                            },
+                            {
+                                fuelType: 'Accessories',
+                                currentStock: 60,
+                                minStock: 20,
+                                maxStock: 200,
+                                reorderLevel: 30,
+                                pricePerLiter: 1500.00
+                            }
+                        ];
+                    } else if (businessType === 'service') {
+                        return [
+                            {
+                                fuelType: 'Engine Oil',
+                                currentStock: 45,
+                                minStock: 15,
+                                maxStock: 150,
+                                reorderLevel: 25,
+                                pricePerLiter: 1200.00
+                            },
+                            {
+                                fuelType: 'Brake Pads',
+                                currentStock: 12,
+                                minStock: 5,
+                                maxStock: 40,
+                                reorderLevel: 8,
+                                pricePerLiter: 2400.00
+                            },
+                            {
+                                fuelType: 'Spark Plugs',
+                                currentStock: 30,
+                                minStock: 10,
+                                maxStock: 100,
+                                reorderLevel: 20,
+                                pricePerLiter: 450.00
+                            }
+                        ];
                     }
                     
                     // Fallback defaults
@@ -132,12 +250,8 @@ const StockManagement = () => {
         e.preventDefault();
         
         const quantity = parseFloat(stockForm.quantity);
-        let fuelType = stockForm.fuelType.charAt(0).toUpperCase() + stockForm.fuelType.slice(1);
-        
-        // Handle CNG case
-        if (stockForm.fuelType.toLowerCase() === 'cng') {
-            fuelType = 'CNG';
-        }
+        const matchedItem = stockData.find(item => item.fuelType.toLowerCase() === stockForm.fuelType.toLowerCase());
+        const fuelType = matchedItem ? matchedItem.fuelType : stockForm.fuelType;
         
         const updatedStock = stockData.map(item => {
             if (item.fuelType === fuelType) {
@@ -146,7 +260,7 @@ const StockManagement = () => {
                 if (stockForm.action === 'add') {
                     newStock += quantity;
                     if (newStock > item.maxStock) {
-                        alert(`Warning: Stock exceeds maximum capacity of ${item.maxStock}L`);
+                        alert(`Warning: Stock exceeds maximum capacity of ${item.maxStock} ${labels.unit}`);
                         newStock = item.maxStock;
                     }
                 } else {
@@ -169,8 +283,12 @@ const StockManagement = () => {
 
         updateStockStatus(updatedStock);
         
+        const userData = localStorage.getItem('userData');
+        const userId = userData ? JSON.parse(userData).id || JSON.parse(userData).userId : null;
+
         const transaction = {
             id: Date.now(),
+            userId: userId, // isolation fix
             fuelType,
             action: stockForm.action,
             quantity,
@@ -197,17 +315,15 @@ const StockManagement = () => {
 
     const updateTankCapacity = () => {
         if (!capacityForm.fuelType || !capacityForm.newMaxCapacity) {
-            alert('Please select fuel type and enter new max capacity!');
+            alert('Please select item type and enter new max capacity!');
             return;
         }
 
         const userData = localStorage.getItem('userData');
         const userId = userData ? JSON.parse(userData).id || JSON.parse(userData).userId : null;
 
-        let fuelType = capacityForm.fuelType.charAt(0).toUpperCase() + capacityForm.fuelType.slice(1);
-        if (capacityForm.fuelType.toLowerCase() === 'cng') {
-            fuelType = 'CNG';
-        }
+        const matchedItem = stockData.find(item => item.fuelType.toLowerCase() === capacityForm.fuelType.toLowerCase());
+        const fuelType = matchedItem ? matchedItem.fuelType : capacityForm.fuelType;
 
         const updatedStock = stockData.map(item => {
             if (item.fuelType === fuelType) {
@@ -292,7 +408,7 @@ const StockManagement = () => {
         <div className={Styles.stockManagement}>
             <div className={Styles.container}>
                 <div className={Styles.header}>
-                    <h1>Stock Management</h1>
+                    <h1>{labels.title}</h1>
                     <div className={Styles.businessBadge}>
                         Business Type: <span>{userBusiness}</span>
                     </div>
@@ -300,11 +416,11 @@ const StockManagement = () => {
 
                 {/* Stock Management Form */}
                 <div className={Styles.formCard}>
-                    <h2>Manage Stock</h2>
+                    <h2>Manage {labels.title}</h2>
                     <form onSubmit={handleSubmit} className={Styles.form}>
                         <div className={Styles.formRow}>
                             <div className={Styles.formGroup}>
-                                <label htmlFor="fuelType">Fuel Type</label>
+                                <label htmlFor="fuelType">{labels.itemLabel}</label>
                                 <select
                                     id="fuelType"
                                     name="fuelType"
@@ -312,9 +428,11 @@ const StockManagement = () => {
                                     onChange={handleInputChange}
                                     required
                                 >
-                                    <option value="petrol">Petrol</option>
-                                    <option value="diesel">Diesel</option>
-                                    <option value="cng">CNG</option>
+                                    {stockData.map(item => (
+                                        <option key={item.id} value={item.fuelType.toLowerCase()}>
+                                            {item.fuelType}
+                                        </option>
+                                    ))}
                                 </select>
                             </div>
                             <div className={Styles.formGroup}>
@@ -334,7 +452,7 @@ const StockManagement = () => {
 
                         <div className={Styles.formRow}>
                             <div className={Styles.formGroup}>
-                                <label htmlFor="quantity">Quantity (Liters)</label>
+                                <label htmlFor="quantity">{labels.qtyLabel}</label>
                                 <input
                                     type="number"
                                     id="quantity"
@@ -348,7 +466,7 @@ const StockManagement = () => {
                                 />
                             </div>
                             <div className={Styles.formGroup}>
-                                <label htmlFor="price">Price per Liter (₹)</label>
+                                <label htmlFor="price">{labels.priceLabel}</label>
                                 <input
                                     type="number"
                                     id="price"
@@ -384,7 +502,7 @@ const StockManagement = () => {
                                 className={Styles.capacityBtn}
                                 onClick={() => setShowCapacityForm(!showCapacityForm)}
                             >
-                                {showCapacityForm ? 'Cancel' : '⚙️ Tank Settings'}
+                                {showCapacityForm ? 'Cancel' : labels.capacityBtn}
                             </button>
                         </div>
                     </form>
@@ -393,11 +511,11 @@ const StockManagement = () => {
                 {/* Tank Capacity Management Form */}
                 {showCapacityForm && (
                     <div className={Styles.formCard}>
-                        <h2>⚙️ Tank Capacity Settings</h2>
+                        <h2>{labels.capacityTitle}</h2>
                         <form onSubmit={(e) => { e.preventDefault(); updateTankCapacity(); }} className={Styles.form}>
                             <div className={Styles.formRow}>
                                 <div className={Styles.formGroup}>
-                                    <label htmlFor="capacityFuelType">Fuel Type</label>
+                                    <label htmlFor="capacityFuelType">{labels.itemLabel}</label>
                                     <select
                                         id="capacityFuelType"
                                         name="fuelType"
@@ -405,13 +523,15 @@ const StockManagement = () => {
                                         onChange={handleCapacityInputChange}
                                         required
                                     >
-                                        <option value="petrol">Petrol</option>
-                                        <option value="diesel">Diesel</option>
-                                        <option value="cng">CNG</option>
+                                        {stockData.map(item => (
+                                            <option key={item.id} value={item.fuelType.toLowerCase()}>
+                                                {item.fuelType}
+                                            </option>
+                                        ))}
                                     </select>
                                 </div>
                                 <div className={Styles.formGroup}>
-                                    <label htmlFor="newMaxCapacity">New Max Capacity (Liters)</label>
+                                    <label htmlFor="newMaxCapacity">New {labels.capacityLabel} ({labels.unit})</label>
                                     <input
                                         type="number"
                                         id="newMaxCapacity"
@@ -427,7 +547,7 @@ const StockManagement = () => {
 
                             <div className={Styles.formRow}>
                                 <div className={Styles.formGroup}>
-                                    <label htmlFor="newMinCapacity">New Min Level (Liters)</label>
+                                    <label htmlFor="newMinCapacity">New {labels.minLabel} ({labels.unit})</label>
                                     <input
                                         type="number"
                                         id="newMinCapacity"
@@ -439,7 +559,7 @@ const StockManagement = () => {
                                     />
                                 </div>
                                 <div className={Styles.formGroup}>
-                                    <label htmlFor="newReorderLevel">New Reorder Level (Liters)</label>
+                                    <label htmlFor="newReorderLevel">New {labels.reorderLabel} ({labels.unit})</label>
                                     <input
                                         type="number"
                                         id="newReorderLevel"
@@ -458,14 +578,14 @@ const StockManagement = () => {
                                     .filter(item => item.fuelType.toLowerCase() === capacityForm.fuelType)
                                     .map(item => (
                                         <div key={item.id} className={Styles.currentSettings}>
-                                            <span>Max: {item.maxStock}L | Min: {item.minStock}L | Reorder: {item.reorderLevel}L</span>
+                                            <span>Max: {item.maxStock}{labels.unit} | Min: {item.minStock}{labels.unit} | Reorder: {item.reorderLevel}{labels.unit}</span>
                                         </div>
                                     ))}
                             </div>
 
                             <div className={Styles.formActions}>
                                 <button type="submit" className={Styles.updateCapacityBtn}>
-                                    🔄 Update Tank Capacity
+                                    {labels.updateCapacityBtn}
                                 </button>
                                 <button 
                                     type="button" 
@@ -481,7 +601,7 @@ const StockManagement = () => {
 
                 {/* Current Stock Overview */}
                 <div className={Styles.stockGrid}>
-                    <h2>Current Stock Overview</h2>
+                    <h2>Current {labels.title} Overview</h2>
                     {stockData.map(item => (
                         <div key={item.id} className={Styles.stockCard}>
                             <div className={Styles.stockHeader}>
@@ -497,15 +617,15 @@ const StockManagement = () => {
                             <div className={Styles.stockInfo}>
                                 <div className={Styles.stockMetric}>
                                     <span className={Styles.label}>Available</span>
-                                    <span className={Styles.value}>{(item.currentStock || 0).toFixed(2)}L</span>
+                                    <span className={Styles.value}>{(item.currentStock || 0).toFixed(2)}{labels.unit}</span>
                                 </div>
                                 <div className={Styles.stockMetric}>
                                     <span className={Styles.label}>Capacity</span>
-                                    <span className={Styles.value}>{item.maxStock || 0}L</span>
+                                    <span className={Styles.value}>{item.maxStock || 0}{labels.unit}</span>
                                 </div>
                                 <div className={Styles.stockMetric}>
                                     <span className={Styles.label}>Price</span>
-                                    <span className={Styles.value}>₹{(item.pricePerLiter || 0).toFixed(2)}/L</span>
+                                    <span className={Styles.value}>₹{(item.pricePerLiter || 0).toFixed(2)}/{labels.unit === 'L' ? 'L' : 'Unit'}</span>
                                 </div>
                             </div>
 
@@ -530,11 +650,11 @@ const StockManagement = () => {
                             <div className={Styles.stockDetails}>
                                 <div className={Styles.detailRow}>
                                     <span>Min Level:</span>
-                                    <span>{item.minStock || 0}L</span>
+                                    <span>{item.minStock || 0}{labels.unit}</span>
                                 </div>
                                 <div className={Styles.detailRow}>
                                     <span>Reorder At:</span>
-                                    <span>{item.reorderLevel || 0}L</span>
+                                    <span>{item.reorderLevel || 0}{labels.unit}</span>
                                 </div>
                                 <div className={Styles.detailRow}>
                                     <span>Stock Value:</span>
@@ -562,8 +682,8 @@ const StockManagement = () => {
                                     <h4>{item.fuelType} - {getStatusText(item.status)}</h4>
                                     <p>
                                         {item.status === 'critical' ? 
-                                            `Critical: Only ${(item.currentStock || 0).toFixed(2)}L remaining. Immediate refill required!` :
-                                            `Low: ${(item.currentStock || 0).toFixed(2)}L remaining. Consider reordering soon.`
+                                            `Critical: Only ${(item.currentStock || 0).toFixed(2)}${labels.unit} remaining. Immediate refill required!` :
+                                            `Low: ${(item.currentStock || 0).toFixed(2)}${labels.unit} remaining. Consider reordering soon.`
                                         }
                                     </p>
                                     <button className={Styles.alertBtn}>

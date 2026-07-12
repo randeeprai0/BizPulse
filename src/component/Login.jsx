@@ -1,6 +1,9 @@
 import Styles from '../styles/Login.module.css'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
+import { signInWithEmailAndPassword } from 'firebase/auth'
+import { doc, getDoc } from 'firebase/firestore'
+import { auth, db } from '../firebase'
 
 const Login = () => {
     const navigate = useNavigate();
@@ -22,66 +25,66 @@ const Login = () => {
         e.preventDefault();
         setIsLoading(true);
         
-        // Simulate login process
-        setTimeout(() => {
-            // Check if user exists in localStorage
-            const existingUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-            console.log('Login - All Registered Users:', existingUsers);
-            console.log('Login - Looking for email:', formData.email);
+        try {
+            // 1. Sign in with Firebase Auth
+            const userCredential = await signInWithEmailAndPassword(
+                auth,
+                formData.email,
+                formData.password
+            );
             
-            // Debug: Check each user's email
-            existingUsers.forEach((user, index) => {
-                console.log(`Login - User ${index} email: "${user.email}" (type: ${typeof user.email})`);
-                console.log(`Login - Looking for: "${formData.email}" (type: ${typeof formData.email})`);
-                console.log(`Login - Email match: ${user.email === formData.email}`);
-            });
+            const user = userCredential.user;
             
-            const existingUser = existingUsers.find(user => user.email === formData.email);
-            console.log('Login - Found Existing User:', existingUser);
-            
-            let userData;
-            if (existingUser) {
-                // User exists, load their data
-                userData = {
-                    ...existingUser,
-                    lastLogin: new Date().toLocaleString()
-                };
-                console.log('Login - Loaded User Data:', userData);
-            } else {
-                // Create new user data for login
-                userData = {
-                    id: Date.now().toString(),
-                    userId: Date.now().toString(),
-                    name: formData.email.split('@')[0],
-                    email: formData.email,
-                    businessName: 'My Business',
-                    businessType: 'petrol-pump',
-                    role: 'Business Owner',
-                    joinDate: new Date().toISOString().split('T')[0],
-                    lastLogin: new Date().toLocaleString()
-                };
-                
-                console.log('Login - Created New User Data:', userData);
-                
-                // Save new user
-                existingUsers.push(userData);
-                localStorage.setItem('registeredUsers', JSON.stringify(existingUsers));
+            // 2. Get user profile from Firestore
+            const userDoc = await getDoc(doc(db, 'users', user.uid));
+            if (!userDoc.exists()) {
+                throw new Error("User profile not found in database.");
             }
             
-            // Store login status and user data
+            const userProfile = userDoc.data();
+            
+            // 3. Store locally for app use
+            const userData = {
+                id: user.uid,
+                userId: user.uid,
+                email: user.email,
+                ...userProfile,
+                lastLogin: new Date().toLocaleString()
+            };
+            
+            localStorage.setItem('userData', JSON.stringify(userData));
             localStorage.setItem('isLoggedIn', 'true');
             localStorage.setItem('userEmail', formData.email);
-            localStorage.setItem('userData', JSON.stringify(userData));
             
-            console.log('Login - Stored userData:', JSON.parse(localStorage.getItem('userData')));
+            console.log('Login - Stored userData:', userData);
             
             // Clear any old data to ensure fresh start
-            clearUserData(userData.id || userData.userId);
+            clearUserData(user.uid);
             
             // Redirect to dashboard
-            navigate('/dashboard');
+            const getDashboardPath = (type) => {
+                switch (type) {
+                    case 'restaurant': return '/restaurant-dashboard';
+                    case 'retail': return '/retail-dashboard';
+                    case 'service': return '/service-dashboard';
+                    default: return '/dashboard';
+                }
+            };
+            navigate(getDashboardPath(userData.businessType));
+        } catch (error) {
+            console.error('Login error:', error);
+            let message = 'Login failed. Please check your credentials.';
+            if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                message = 'Incorrect email or password.';
+            } else if (error.code === 'auth/invalid-email') {
+                message = 'Invalid email address.';
+            } else if (error.message) {
+                message = error.message;
+            }
+            alert(message);
+        } finally {
             setIsLoading(false);
-        }, 1500);
+        }
     };
 
     const clearUserData = (userId) => {
@@ -147,7 +150,15 @@ const Login = () => {
         // Clear any old data
         clearUserData(userData.id || userData.userId);
         
-        navigate('/dashboard');
+        const getDashboardPath = (type) => {
+            switch (type) {
+                case 'restaurant': return '/restaurant-dashboard';
+                case 'retail': return '/retail-dashboard';
+                case 'service': return '/service-dashboard';
+                default: return '/dashboard';
+            }
+        };
+        navigate(getDashboardPath(userData.businessType));
     };
 
     return (

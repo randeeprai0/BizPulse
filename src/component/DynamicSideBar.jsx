@@ -52,7 +52,7 @@ const DynamicSideBar = () => {
                         break;
                     case 'restaurant':
                         setMenuItems([
-                            { name: 'Dashboard', path: '/dashboard', icon: <FaHome /> },
+                            { name: 'Dashboard', path: '/restaurant-dashboard', icon: <FaHome /> },
                             { name: 'Orders', path: '/restaurant-orders', icon: <FaUtensils /> },
                             { name: 'Billing', path: '/restaurant-billing', icon: <FaCreditCard /> },
                             { name: 'Menu Management', path: '/menu-management', icon: <FaClipboardList /> },
@@ -64,21 +64,20 @@ const DynamicSideBar = () => {
                         break;
                     case 'retail':
                         setMenuItems([
-                            { name: 'Dashboard', path: '/dashboard', icon: <FaHome /> },
-                            { name: 'Sales', path: '/retail-sales', icon: <FaCashRegister /> },
-                            { name: 'Inventory', path: '/retail-inventory', icon: <FaBoxes /> },
-                            { name: 'Products', path: '/retail-products', icon: <FaBoxOpen /> },
-                            { name: 'Staff Management', path: '/retail-staff', icon: <FaUsers /> },
+                            { name: 'Dashboard', path: '/retail-dashboard', icon: <FaHome /> },
+                            { name: 'Sales Record', path: '/sales-upload', icon: <FaCashRegister /> },
+                            { name: 'Stock Management', path: '/stock-management', icon: <FaBoxes /> },
+                            { name: 'Staff Management', path: '/staff-management', icon: <FaUsers /> },
                             { name: 'Reports', path: '/reports', icon: <FaFileAlt /> },
                             { name: 'Analytics', path: '/analytics', icon: <FaChartLine /> }
                         ]);
                         break;
                     case 'service':
                         setMenuItems([
-                            { name: 'Dashboard', path: '/dashboard', icon: <FaHome /> },
-                            { name: 'Services', path: '/service-services', icon: <FaWrench /> },
-                            { name: 'Bookings', path: '/service-bookings', icon: <FaCalendarAlt /> },
-                            { name: 'Staff Management', path: '/service-staff', icon: <FaUsers /> },
+                            { name: 'Dashboard', path: '/service-dashboard', icon: <FaHome /> },
+                            { name: 'Service Billing', path: '/sales-upload', icon: <FaWrench /> },
+                            { name: 'Service History', path: '/transactions', icon: <FaCalendarAlt /> },
+                            { name: 'Staff Management', path: '/staff-management', icon: <FaUsers /> },
                             { name: 'Reports', path: '/reports', icon: <FaFileAlt /> },
                             { name: 'Analytics', path: '/analytics', icon: <FaChartLine /> }
                         ]);
