@@ -1,6 +1,6 @@
 .customerManagement {
   padding: 2rem;
-  background-color: #f8f9fa;
+  background-color: var(--bg-content);
   min-height: 100vh;
 }
 
@@ -20,7 +20,7 @@
 
 .header h1 {
   font-size: 2.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0;
   font-weight: 700;
 }
@@ -31,10 +31,10 @@
 }
 
 .statCard {
-  background: white;
+  background: var(--bg-card);
   padding: 1rem 1.5rem;
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
   text-align: center;
   min-width: 150px;
 }
@@ -48,7 +48,7 @@
 
 .statLabel {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-weight: 500;
 }
 
@@ -56,10 +56,10 @@
   display: flex;
   gap: 0.5rem;
   margin-bottom: 2rem;
-  background: white;
+  background: var(--bg-card);
   padding: 0.5rem;
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
 }
 
 .tab {
@@ -72,11 +72,11 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  color: #6c757d;
+  color: var(--text-secondary);
 }
 
 .tab:hover {
-  background: #f8f9fa;
+  background: var(--bg-app);
 }
 
 .tab.active {
@@ -85,15 +85,15 @@
 }
 
 .formSection {
-  background: white;
+  background: var(--bg-card);
   border-radius: 16px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
   padding: 2rem;
 }
 
 .formSection h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1.5rem 0;
   font-weight: 600;
 }
@@ -107,9 +107,11 @@
 .input,
 .textarea {
   padding: 0.75rem;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 1rem;
+  background: var(--input-bg);
+  color: var(--text-primary);
   transition: border-color 0.3s ease;
 }
 
@@ -143,9 +145,9 @@
 }
 
 .listSection {
-  background: white;
+  background: var(--bg-card);
   border-radius: 16px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
   padding: 2rem;
 }
 
@@ -156,9 +158,11 @@
 .searchInput {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 1rem;
+  background: var(--input-bg);
+  color: var(--text-primary);
 }
 
 .searchInput:focus {
@@ -173,7 +177,7 @@
 }
 
 .customerCard {
-  background: #f8f9fa;
+  background: var(--bg-app);
   border-radius: 16px;
   padding: 1.5rem;
   border-left: 4px solid #ff6b6b;
@@ -213,14 +217,14 @@
 
 .customerInfo h3 {
   font-size: 1.25rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.25rem 0;
   font-weight: 600;
 }
 
 .customerInfo p {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0;
 }
 
@@ -244,12 +248,12 @@
 
 .customerDetails p {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0.5rem 0;
 }
 
 .customerDetails strong {
-  color: #2c3e50;
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -277,7 +281,7 @@
 }
 
 .topSection {
-  background: white;
+  background: var(--bg-card);
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   padding: 2rem;
@@ -285,7 +289,7 @@
 
 .topSection h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1.5rem 0;
   font-weight: 600;
 }
@@ -300,7 +304,7 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  background: #f8f9fa;
+  background: var(--bg-app);
   padding: 1.5rem;
   border-radius: 12px;
   border-left: 4px solid #ffc107;
@@ -331,14 +335,14 @@
 
 .topInfo h3 {
   font-size: 1.25rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.25rem 0;
   font-weight: 600;
 }
 
 .topInfo p {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0;
 }
 
@@ -355,20 +359,20 @@
 
 .topLabel {
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin-bottom: 0.25rem;
 }
 
 .topValue {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .emptyState {
   text-align: center;
   padding: 3rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-size: 1.125rem;
 }
 

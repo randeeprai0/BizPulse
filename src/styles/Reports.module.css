@@ -1,6 +1,6 @@
 .reports {
   padding: 2rem;
-  background-color: #f8f9fa;
+  background-color: var(--bg-content);
   min-height: 100vh;
 }
 
@@ -15,18 +15,18 @@
 
 .header h1 {
   font-size: 2.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   font-weight: 700;
 }
 
 .header p {
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0;
 }
 
 .controls {
-  background: white;
+  background: var(--bg-card);
   padding: 1.5rem;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -45,7 +45,7 @@
   padding: 0.75rem 1rem;
   border: 2px solid #e2e8f0;
   border-radius: 8px;
-  background: white;
+  background: var(--bg-card);
   font-size: 0.9rem;
   font-weight: 500;
   color: #2d3748;
@@ -73,19 +73,19 @@
 
 .controlGroup label {
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .controlGroup select {
   padding: 0.5rem 1rem;
-  border: 2px solid #e9ecef;
+  border: 2px solid var(--border-color);
   border-radius: 8px;
-  background: white;
+  background: var(--bg-card);
   cursor: pointer;
 }
 
 .reportSection {
-  background: white;
+  background: var(--bg-card);
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -93,7 +93,7 @@
 
 .reportSection h2 {
   margin: 0 0 1.5rem 0;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .summaryCards {
@@ -103,7 +103,7 @@
 }
 
 .card {
-  background: #f8f9fa;
+  background: var(--bg-app);
   padding: 1.5rem;
   border-radius: 12px;
   border-left: 4px solid #667eea;
@@ -111,20 +111,20 @@
 
 .card h3 {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
 }
 
 .value {
   font-size: 2rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
 }
 
 .card span {
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-secondary);
 }
 
 .table {
@@ -135,15 +135,15 @@
 .table th {
   padding: 1rem;
   text-align: left;
-  background: #f8f9fa;
+  background: var(--bg-app);
   font-weight: 600;
-  color: #2c3e50;
-  border-bottom: 2px solid #e9ecef;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-color);
 }
 
 .table td {
   padding: 1rem;
-  border-bottom: 1px solid #e9ecef;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .status {
@@ -186,7 +186,7 @@
 }
 
 .reportCard {
-  background: white;
+  background: var(--bg-card);
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
@@ -194,7 +194,7 @@
 
 .reportCard h3 {
   font-size: 1.25rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1rem 0;
   font-weight: 600;
 }
@@ -210,7 +210,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem;
-  background: #f8f9fa;
+  background: var(--bg-app);
   border-radius: 8px;
   transition: all 0.3s ease;
 }
@@ -222,7 +222,7 @@
 
 .statRow span:first-child {
   font-size: 0.875rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   font-weight: 500;
 }
 
@@ -237,7 +237,7 @@
 
 .tableReport {
   margin-top: 2rem;
-  background: white;
+  background: var(--bg-card);
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
@@ -245,7 +245,7 @@
 
 .tableReport h3 {
   font-size: 1.25rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1rem 0;
   font-weight: 600;
 }

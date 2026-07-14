@@ -1,6 +1,6 @@
 .dashboard {
   padding: 2rem;
-  background-color: #f8f9fa;
+  background-color: var(--bg-content);
   min-height: 100vh;
 }
 
@@ -15,7 +15,7 @@
 
 .title {
   font-size: 2.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0;
   font-weight: 700;
 }
@@ -55,7 +55,7 @@
 }
 
 .kpiCard {
-  background: white;
+  background: var(--bg-card);
   padding: 1.5rem;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -87,7 +87,7 @@
 
 .kpiTitle {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
   font-weight: 500;
 }
@@ -95,7 +95,7 @@
 .kpiValue {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
 }
 
@@ -122,7 +122,7 @@
 
 .sectionTitle {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
@@ -135,7 +135,7 @@
 }
 
 .featureCard {
-  background: white;
+  background: var(--bg-card);
   padding: 1.5rem;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -155,13 +155,13 @@
 
 .featureCard h3 {
   font-size: 1.125rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   font-weight: 600;
 }
 
 .featureCard p {
-  color: #6c757d;
+  color: var(--text-secondary);
   line-height: 1.6;
   margin: 0;
 }
@@ -177,8 +177,8 @@
 }
 
 .actionBtn {
-  background: white;
-  border: 2px solid #e9ecef;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
   padding: 1rem;
   border-radius: 8px;
   cursor: pointer;
@@ -189,12 +189,12 @@
   gap: 0.5rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .actionBtn:hover {
   border-color: #667eea;
-  background: #f8f9fa;
+  background: var(--bg-app);
   transform: translateY(-2px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }

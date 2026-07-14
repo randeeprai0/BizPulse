@@ -1,6 +1,6 @@
 .profile {
   padding: 2rem;
-  background-color: #f8f9fa;
+  background-color: var(--bg-content);
   min-height: 100vh;
 }
 
@@ -14,10 +14,10 @@
 }
 
 .profileCard {
-  background: white;
+  background: var(--bg-card);
   border-radius: 16px;
   padding: 2rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
   display: flex;
   align-items: center;
   gap: 2rem;
@@ -41,14 +41,14 @@
 
 .name {
   font-size: 2rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   font-weight: 700;
 }
 
 .email {
   font-size: 1.125rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
 }
 
@@ -107,15 +107,15 @@
 }
 
 .detailSection {
-  background: white;
+  background: var(--bg-card);
   border-radius: 12px;
   padding: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
 }
 
 .detailSection h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1.5rem 0;
   font-weight: 600;
   border-bottom: 2px solid #667eea;
@@ -136,7 +136,7 @@
 
 .detailItem label {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -144,7 +144,7 @@
 
 .detailItem span {
   font-size: 1rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   font-weight: 500;
 }
 
@@ -189,21 +189,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: white;
+  background: var(--bg-card);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
 }
 
 .accessInfo h3 {
   font-size: 1.125rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.25rem 0;
   font-weight: 600;
 }
 
 .accessInfo p {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0;
   font-weight: 500;
 }

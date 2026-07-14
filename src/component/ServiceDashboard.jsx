@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Styles from '../styles/ServiceDashboard.module.css'
+import ThoughtsStyles from '../styles/BusinessThoughts.module.css'
 import BusinessThoughts from './BusinessThoughts'
+import BusinessNews from './BusinessNews'
 
 const ServiceDashboard = () => {
     const navigate = useNavigate();
@@ -233,8 +235,11 @@ const ServiceDashboard = () => {
                     </div>
                 </div>
 
-                {/* Business Thoughts Section */}
-                <BusinessThoughts businessType={userBusiness} />
+                {/* Feed Grid wrapping Business Thoughts & News */}
+                <div className={ThoughtsStyles.feedGrid}>
+                    <BusinessThoughts businessType={userBusiness} />
+                    <BusinessNews businessType={userBusiness} />
+                </div>
 
                 {/* Quick Actions */}
                 <div className={Styles.quickActions}>

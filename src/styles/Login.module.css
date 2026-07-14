@@ -13,7 +13,7 @@
 }
 
 .loginCard {
-  background: white;
+  background: var(--bg-card);
   padding: 3rem 2rem;
   border-radius: 16px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
@@ -21,14 +21,14 @@
 
 .title {
   font-size: 2rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   text-align: center;
   margin-bottom: 0.5rem;
   font-weight: 700;
 }
 
 .subtitle {
-  color: #6c757d;
+  color: var(--text-secondary);
   text-align: center;
   margin-bottom: 2rem;
   font-size: 0.95rem;
@@ -45,7 +45,7 @@
 .formGroup label {
   display: block;
   font-weight: 500;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
   font-size: 0.875rem;
 }
@@ -53,7 +53,7 @@
 .formGroup input {
   width: 100%;
   padding: 0.875rem;
-  border: 2px solid #e9ecef;
+  border: 2px solid var(--border-color);
   border-radius: 8px;
   font-size: 1rem;
   transition: border-color 0.3s ease;
@@ -75,7 +75,7 @@
   display: flex;
   align-items: center;
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   cursor: pointer;
 }
 
@@ -130,9 +130,9 @@
 }
 
 .divider span {
-  background: white;
+  background: var(--bg-card);
   padding: 0 1rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-size: 0.875rem;
 }
 
@@ -149,19 +149,19 @@
   justify-content: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  border: 2px solid #e9ecef;
-  background: white;
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #2c3e50;
+  color: var(--text-primary);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .socialBtn:hover {
   border-color: #667eea;
-  background: #f8f9fa;
+  background: var(--bg-app);
 }
 
 .googleIcon {
@@ -177,7 +177,7 @@
 .signup {
   text-align: center;
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0;
 }
 

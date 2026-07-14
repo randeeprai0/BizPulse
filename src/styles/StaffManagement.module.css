@@ -35,16 +35,16 @@
 }
 
 .card {
-    background: white;
+    background: var(--bg-card);
     padding: 20px;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow);
     text-align: center;
 }
 
 .card h3 {
     margin: 0 0 10px 0;
-    color: #555;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 
@@ -52,7 +52,7 @@
     margin: 0;
     font-size: 32px;
     font-weight: bold;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .present {
@@ -64,10 +64,10 @@
 }
 
 .addForm {
-    background: white;
+    background: var(--bg-card);
     padding: 20px;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow);
     margin-bottom: 20px;
 }
 
@@ -83,9 +83,11 @@
 
 .addForm input {
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 14px;
+    background: var(--input-bg);
+    color: var(--text-primary);
 }
 
 .submitBtn {
@@ -104,10 +106,10 @@
 }
 
 .staffList {
-    background: white;
+    background: var(--bg-card);
     padding: 20px;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow);
 }
 
 .staffList h2 {
@@ -123,12 +125,13 @@
 .staffList td {
     padding: 12px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .staffList th {
-    background: #f8f9fa;
+    background: var(--table-header-bg);
     font-weight: 600;
+    color: var(--text-primary);
 }
 
 .attendanceBtns {
@@ -139,11 +142,12 @@
 .presentBtn,
 .absentBtn {
     padding: 6px 12px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     cursor: pointer;
     font-size: 12px;
-    background: white;
+    background: var(--bg-card);
+    color: var(--text-primary);
 }
 
 .presentBtn:hover {

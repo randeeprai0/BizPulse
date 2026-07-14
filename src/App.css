@@ -113,11 +113,34 @@ body {
 [data-theme="dark"] [class*="tableContainer"],
 [data-theme="dark"] [class*="box"],
 [data-theme="dark"] [class*="profile"],
+[data-theme="dark"] [class*="appointments"],
+[data-theme="dark"] [class*="alertGrid"],
+[data-theme="dark"] [class*="quickActions"],
+[data-theme="dark"] [class*="popularItems"],
+[data-theme="dark"] [class*="staffStatus"],
+[data-theme="dark"] [class*="tableSection"],
+[data-theme="dark"] [class*="tasksSection"],
+[data-theme="dark"] [class*="summarySection"],
+[data-theme="dark"] [class*="storeStatus"],
+[data-theme="dark"] [class*="activity"],
+[data-theme="dark"] [class*="activities"],
+[data-theme="dark"] [class*="itemCard"],
+[data-theme="dark"] [class*="statusCard"],
+[data-theme="dark"] [class*="alertCard"],
+[data-theme="dark"] [class*="staffCard"],
+[data-theme="dark"] [class*="statCard"],
+[data-theme="dark"] [class*="kpiCard"],
 [data-theme="dark"] [class*="settings"] [class*="section"] {
   background-color: var(--bg-card) !important;
   color: var(--text-primary) !important;
   border-color: var(--border-color) !important;
   box-shadow: var(--shadow) !important;
+}
+
+/* Page wrapper background overrides inside nav-content */
+[data-theme="dark"] [class*="nav-content"] > div:not([class*="login"]):not([class*="signup"]) {
+  background-color: var(--bg-app) !important;
+  color: var(--text-primary) !important;
 }
 
 [data-theme="dark"] [class*="dashboard"],
@@ -146,13 +169,13 @@ body {
   color: var(--text-primary) !important;
 }
 
-/* Paragraphs, labels, subtitles */
+/* Paragraphs, labels, subtitles (excluding badges, statuses, and values) */
 [data-theme="dark"] p,
-[data-theme="dark"] span:not([class*="status"]):not([class*="badge"]):not([class*="Icon"]):not([class*="btn"]),
+[data-theme="dark"] span:not([class*="status"]):not([class*="badge"]):not([class*="Icon"]):not([class*="btn"]):not([class*="positive"]):not([class*="negative"]):not([class*="change"]):not([class*="success"]):not([class*="danger"]):not([class*="warning"]):not([class*="info"]):not([class*="alert"]):not([class*="active"]):not([class*="amount"]):not([class*="tag"]):not([class*="timer"]):not([class*="pulseDot"]):not([class*="text-"]):not([class*="logo"]),
 [data-theme="dark"] label,
 [data-theme="dark"] [class*="subtitle"],
 [data-theme="dark"] [class*="description"],
-[data-theme="dark"] [class*="text"],
+[data-theme="dark"] [class*="text"]:not([class*="errorText"]):not([class*="successText"]):not([class*="warningText"]):not([class*="infoText"]),
 [data-theme="dark"] [class*="label"],
 [data-theme="dark"] [class*="Label"] {
   color: var(--text-secondary) !important;

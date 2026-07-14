@@ -31,7 +31,7 @@
 }
 
 .content {
-  background: white;
+  background: var(--bg-card);
   border-radius: 24px;
   padding: 3rem;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
@@ -57,7 +57,7 @@
 
 .section h2 {
   font-size: 2rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1rem 0;
   font-weight: 700;
 }
@@ -65,7 +65,7 @@
 .section p {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: #495057;
+  color: var(--text-secondary);
   margin: 0;
 }
 
@@ -77,7 +77,7 @@
 }
 
 .feature {
-  background: #f8f9fa;
+  background: var(--bg-app);
   padding: 1.5rem;
   border-radius: 12px;
   border-left: 4px solid #667eea;
@@ -85,7 +85,7 @@
 
 .feature h3 {
   font-size: 1.25rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.75rem 0;
   font-weight: 600;
 }
@@ -93,7 +93,7 @@
 .feature p {
   font-size: 1rem;
   line-height: 1.6;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0;
 }
 
@@ -106,12 +106,12 @@
 .benefits li {
   font-size: 1.1rem;
   padding: 0.75rem 0;
-  color: #495057;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .cta {
-  background: white;
+  background: var(--bg-card);
   border-radius: 24px;
   padding: 3rem;
   text-align: center;
@@ -120,14 +120,14 @@
 
 .cta h2 {
   font-size: 2.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1rem 0;
   font-weight: 700;
 }
 
 .cta p {
   font-size: 1.25rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 2rem 0;
 }
 

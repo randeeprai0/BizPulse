@@ -1,6 +1,6 @@
 .retailDashboard {
   padding: 2rem;
-  background-color: #f8f9fa;
+  background-color: var(--bg-content);
   min-height: 100vh;
 }
 
@@ -20,7 +20,7 @@
 
 .header h1 {
   font-size: 2.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0;
   font-weight: 700;
 }
@@ -46,7 +46,7 @@
 }
 
 .kpiCard {
-  background: white;
+  background: var(--bg-card);
   padding: 1.5rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -74,7 +74,7 @@
 
 .kpiContent h3 {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
   font-weight: 500;
 }
@@ -82,7 +82,7 @@
 .kpiContent p {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .topProducts {
-  background: white;
+  background: var(--bg-card);
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -105,7 +105,7 @@
 
 .topProducts h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
@@ -121,9 +121,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: #f8f9fa;
+  background: var(--bg-app);
   transition: transform 0.3s ease;
 }
 
@@ -134,14 +134,14 @@
 
 .productInfo h4 {
   font-size: 1rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.25rem 0;
   font-weight: 600;
 }
 
 .productInfo p {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
 }
 
@@ -149,7 +149,7 @@
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #495057;
+  color: var(--text-secondary);
   background: #e9ecef;
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
@@ -163,7 +163,7 @@
 }
 
 .inventoryAlerts {
-  background: white;
+  background: var(--bg-card);
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -172,7 +172,7 @@
 
 .inventoryAlerts h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
@@ -188,7 +188,7 @@
   gap: 1rem;
   padding: 1.5rem;
   border-radius: 8px;
-  background: #f8f9fa;
+  background: var(--bg-app);
   border-left: 4px solid #ffc107;
 }
 
@@ -209,14 +209,14 @@
 
 .alertContent h4 {
   font-size: 1rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   font-weight: 600;
 }
 
 .alertContent p {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   line-height: 1.6;
   margin: 0 0 1rem 0;
 }
@@ -237,7 +237,7 @@
 }
 
 .storeStatus {
-  background: white;
+  background: var(--bg-card);
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -246,7 +246,7 @@
 
 .storeStatus h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
@@ -259,15 +259,15 @@
 
 .statusCard {
   padding: 1.5rem;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: #f8f9fa;
+  background: var(--bg-app);
   text-align: center;
 }
 
 .statusCard h4 {
   font-size: 1rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   font-weight: 600;
 }
@@ -275,7 +275,7 @@
 .statusCard p {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
 }
 
@@ -306,7 +306,7 @@
 }
 
 .quickActions {
-  background: white;
+  background: var(--bg-card);
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -314,7 +314,7 @@
 
 .quickActions h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
@@ -331,14 +331,14 @@
   align-items: center;
   gap: 0.5rem;
   padding: 1.5rem;
-  border: 2px solid #e9ecef;
+  border: 2px solid var(--border-color);
   border-radius: 12px;
-  background: white;
+  background: var(--bg-card);
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .actionBtn:hover {
