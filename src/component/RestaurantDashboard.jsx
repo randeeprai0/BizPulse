@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Styles from '../styles/RestaurantDashboard.module.css'
+import BusinessThoughts from './BusinessThoughts'
 
 const RestaurantDashboard = () => {
+    const navigate = useNavigate();
     const [userBusiness, setUserBusiness] = useState('');
     const [restaurantName, setRestaurantName] = useState('');
     const [currentUserId, setCurrentUserId] = useState('');
@@ -220,6 +223,32 @@ const RestaurantDashboard = () => {
                                 <span>{dashboardData.lowStockAlerts > 0 ? 'Low Stock Alert' : 'Stock Levels Good'}</span>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                {/* Business Thoughts Section */}
+                <BusinessThoughts businessType={userBusiness || 'restaurant'} />
+
+                {/* Quick Actions */}
+                <div className={Styles.quickActions}>
+                    <h2>Quick Actions</h2>
+                    <div className={Styles.actionsGrid}>
+                        <button className={Styles.actionBtn} onClick={() => navigate('/restaurant-orders')}>
+                            <span className={Styles.btnIcon}>🍽️</span>
+                            <span>New Order</span>
+                        </button>
+                        <button className={Styles.actionBtn} onClick={() => navigate('/restaurant-billing')}>
+                            <span className={Styles.btnIcon}>💳</span>
+                            <span>Generate Bill</span>
+                        </button>
+                        <button className={Styles.actionBtn} onClick={() => navigate('/menu-management')}>
+                            <span className={Styles.btnIcon}>📋</span>
+                            <span>Manage Menu</span>
+                        </button>
+                        <button className={Styles.actionBtn} onClick={() => navigate('/restaurant-stock')}>
+                            <span className={Styles.btnIcon}>📦</span>
+                            <span>Kitchen Stock</span>
+                        </button>
                     </div>
                 </div>
             </div>

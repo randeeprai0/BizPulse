@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Styles from '../styles/RetailDashboard.module.css'
+import BusinessThoughts from './BusinessThoughts'
 
 const RetailDashboard = () => {
+    const navigate = useNavigate();
     const [userBusiness, setUserBusiness] = useState('');
     const [businessName, setBusinessName] = useState('');
     const [currentUserId, setCurrentUserId] = useState('');
@@ -219,23 +222,26 @@ const RetailDashboard = () => {
                     </div>
                 </div>
 
+                {/* Business Thoughts Section */}
+                <BusinessThoughts businessType={userBusiness} />
+
                 {/* Quick Actions */}
                 <div className={Styles.quickActions}>
                     <h2>Quick Actions</h2>
                     <div className={Styles.actionsGrid}>
-                        <button className={Styles.actionBtn}>
+                        <button className={Styles.actionBtn} onClick={() => navigate('/sales-upload')}>
                             <span className={Styles.btnIcon}>🛒</span>
                             <span>New Sale</span>
                         </button>
-                        <button className={Styles.actionBtn}>
+                        <button className={Styles.actionBtn} onClick={() => navigate('/stock-management')}>
                             <span className={Styles.btnIcon}>📦</span>
                             <span>Inventory</span>
                         </button>
-                        <button className={Styles.actionBtn}>
+                        <button className={Styles.actionBtn} onClick={() => navigate('/customers')}>
                             <span className={Styles.btnIcon}>👥</span>
                             <span>Customers</span>
                         </button>
-                        <button className={Styles.actionBtn}>
+                        <button className={Styles.actionBtn} onClick={() => navigate('/reports')}>
                             <span className={Styles.btnIcon}>📊</span>
                             <span>Reports</span>
                         </button>
