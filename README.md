@@ -51,9 +51,9 @@ npm run build
 
 ### Petrol Pump
 - ⛽ Fuel sales tracking
-- 🛢️ Stock management
+- 🛢️ Stock Management
 - 📊 Transaction reports
-- 👥 Staff management
+- 👥 Staff Management
 
 ### Restaurant
 - 🍽️ Order management
