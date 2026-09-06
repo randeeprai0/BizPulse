@@ -1,7 +1,12 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Styles from '../styles/BusinessDashboard.module.css'
+import ThoughtsStyles from '../styles/BusinessThoughts.module.css'
+import BusinessThoughts from './BusinessThoughts'
+import BusinessNews from './BusinessNews'
 
 const BusinessDashboard = () => {
+    const navigate = useNavigate();
     const [userBusiness, setUserBusiness] = useState('');
     const [dashboardData, setDashboardData] = useState({});
     const [salesData, setSalesData] = useState([]);
@@ -170,22 +175,28 @@ const BusinessDashboard = () => {
                 </div>
             </div>
 
+            {/* Feed Grid wrapping Business Thoughts & News */}
+            <div className={ThoughtsStyles.feedGrid}>
+                <BusinessThoughts businessType={userBusiness} />
+                <BusinessNews businessType={userBusiness} />
+            </div>
+
             <div className={Styles.actionsSection}>
                 <h2 className={Styles.sectionTitle}>Quick Actions</h2>
                 <div className={Styles.actionsGrid}>
-                    <button className={Styles.actionBtn}>
+                    <button className={Styles.actionBtn} onClick={() => navigate('/reports')}>
                         <span className={Styles.btnIcon}>📊</span>
                         View Reports
                     </button>
-                    <button className={Styles.actionBtn}>
+                    <button className={Styles.actionBtn} onClick={() => navigate('/sales-upload')}>
                         <span className={Styles.btnIcon}>📤</span>
                         Upload Sales
                     </button>
-                    <button className={Styles.actionBtn}>
+                    <button className={Styles.actionBtn} onClick={() => navigate('/analytics')}>
                         <span className={Styles.btnIcon}>📈</span>
                         Analytics
                     </button>
-                    <button className={Styles.actionBtn}>
+                    <button className={Styles.actionBtn} onClick={() => navigate('/customers')}>
                         <span className={Styles.btnIcon}>👥</span>
                         Manage Customers
                     </button>

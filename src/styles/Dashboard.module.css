@@ -1,6 +1,6 @@
 .dashboard {
   padding: 2rem;
-  background-color: #f8f9fa;
+  background-color: var(--bg-content);
   min-height: 100vh;
 }
 
@@ -15,21 +15,21 @@
 
 .header h1 {
   font-size: 2.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   font-weight: 700;
 }
 
 .subtitle {
   font-size: 1.125rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0;
   font-weight: 400;
 }
 
 .sectionTitle {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
@@ -47,7 +47,7 @@
 }
 
 .kpiCard {
-  background: white;
+  background: var(--bg-card);
   padding: 1.5rem;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -79,7 +79,7 @@
 
 .kpiTitle {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
   font-weight: 500;
 }
@@ -87,7 +87,7 @@
 .kpiValue {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
 }
 
@@ -117,7 +117,7 @@
 }
 
 .chartContainer {
-  background: white;
+  background: var(--bg-card);
   padding: 1.5rem;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -125,7 +125,7 @@
 
 .chartTitle {
   font-size: 1.125rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1rem 0;
   font-weight: 600;
 }
@@ -138,7 +138,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-weight: 500;
 }
 
@@ -148,7 +148,7 @@
 }
 
 .tableContainer {
-  background: white;
+  background: var(--bg-card);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   overflow: hidden;
@@ -160,22 +160,22 @@
 }
 
 .customerTable th {
-  background: #f8f9fa;
+  background: var(--bg-app);
   padding: 1rem;
   text-align: left;
   font-weight: 600;
-  color: #2c3e50;
-  border-bottom: 2px solid #e9ecef;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-color);
 }
 
 .customerTable td {
   padding: 1rem;
-  border-bottom: 1px solid #e9ecef;
-  color: #495057;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
 }
 
 .customerTable tr:hover {
-  background-color: #f8f9fa;
+  background-color: var(--bg-content);
 }
 
 .status {
@@ -208,7 +208,7 @@
 }
 
 .businessCard {
-  background: #f8f9fa;
+  background: var(--bg-app);
   padding: 1rem;
   border-radius: 8px;
   border-left: 4px solid #667eea;
@@ -223,7 +223,7 @@
 
 .businessName {
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .businessStatus {
@@ -251,14 +251,14 @@
 .metricLabel {
   display: block;
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin-bottom: 0.25rem;
 }
 
 .metricValue {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 /* Business Badges */
@@ -297,7 +297,7 @@
 }
 
 .alertCard {
-  background: white;
+  background: var(--bg-card);
   padding: 1.5rem;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -313,7 +313,7 @@
 
 .alertItem {
   font-size: 1rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0;
   font-weight: 600;
 }
@@ -353,12 +353,12 @@
 }
 
 .alertLabel {
-  color: #6c757d;
+  color: var(--text-secondary);
   font-size: 0.875rem;
 }
 
 .alertValue {
-  color: #2c3e50;
+  color: var(--text-primary);
   font-weight: 600;
   font-size: 0.875rem;
 }
@@ -371,7 +371,7 @@
 }
 
 .stockItem {
-  background: #f8f9fa;
+  background: var(--bg-app);
   padding: 1rem;
   border-radius: 8px;
 }
@@ -385,12 +385,12 @@
 
 .fuelType {
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .stockValue {
   font-weight: 700;
-  color: #495057;
+  color: var(--text-secondary);
 }
 
 .progressBar {
@@ -413,7 +413,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
 }
 
 .fuelBadge {

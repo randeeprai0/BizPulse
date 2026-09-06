@@ -6,20 +6,20 @@
 
 .settings h1 {
     margin-bottom: 30px;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .section {
-    background: white;
+    background: var(--bg-card);
     padding: 25px;
     border-radius: 8px;
     margin-bottom: 20px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow);
 }
 
 .section h2 {
     margin-bottom: 20px;
-    color: #555;
+    color: var(--text-secondary);
     font-size: 1.3rem;
 }
 
@@ -31,15 +31,17 @@
     display: block;
     margin-bottom: 5px;
     font-weight: 500;
-    color: #555;
+    color: var(--text-secondary);
 }
 
 .formGroup input {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 14px;
+    background: var(--input-bg);
+    color: var(--text-primary);
 }
 
 .btnPrimary, .btnSecondary, .btnDanger {
@@ -86,7 +88,7 @@
 
 /* Theme Appearance Option styling */
 .description {
-    color: #6c757d;
+    color: var(--text-secondary);
     margin-bottom: 20px;
     font-size: 0.95rem;
 }
@@ -99,12 +101,12 @@
 }
 
 .themeCard {
-    border: 2px solid #e2e8f0;
+    border: 2px solid var(--border-color);
     border-radius: 12px;
     cursor: pointer;
     overflow: hidden;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    background: #f8fafc;
+    background: var(--bg-app);
     display: flex;
     flex-direction: column;
 }
@@ -118,7 +120,7 @@
 .activeThemeCard {
     border-color: #007bff !important;
     box-shadow: 0 0 0 1px #007bff, 0 8px 20px rgba(0, 123, 255, 0.15) !important;
-    background: white;
+    background: var(--bg-card);
 }
 
 .themePreview {
@@ -195,7 +197,7 @@
     align-items: center;
     gap: 8px;
     justify-content: center;
-    background: white;
+    background: var(--bg-card);
     transition: background-color 0.3s ease;
 }
 

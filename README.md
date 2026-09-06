@@ -164,24 +164,35 @@ Then open the local Vite server URL shown in the terminal.
 npm run build
 ```
 
-This generates the production-ready build in the `dist` directory.
+## 🎯 Business Types
 
-## Firebase Setup Checklist
+### Petrol Pump
+- ⛽ Fuel sales tracking
+- 🛢️ Stock management
+- 📊 Transaction reports
+- 👥 Staff management
 
-1. Create a Firebase project in the Firebase Console.
-2. Enable Email/Password authentication.
-3. Create a Firestore database.
-4. Add your web app configuration to `.env`.
-5. Deploy the security rules from `firestore.rules`.
-6. Test sign-up, sign-in, and record creation flows.
+### Restaurant
+- 🍽️ Order management
+- 💳 Billing system
+- 📋 Menu management
+- 📦 Kitchen stock tracking
 
-## Usage Flow
+### Retail
+- 💰 Sales tracking
+- 📦 Inventory management
+- 🛍️ Product catalog
+- 📊 Business analytics
 
-1. Open the app in the browser.
-2. Sign up or log in with Firebase authentication.
-3. Choose the appropriate business type.
-4. Navigate through the dashboard modules.
-5. Manage sales, stock, staff, orders, and reports.
+### Service
+- 🔧 Service management
+- 📅 Booking system
+- 👥 Staff scheduling
+- 📈 Performance tracking
+
+## 🔧 Configuration
+
+The system automatically detects your business type and loads the appropriate features and interface.
 
 ## Development Notes
 

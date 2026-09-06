@@ -65,7 +65,7 @@
 
 .errorContent p {
   font-size: 1rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 1.5rem 0;
   line-height: 1.6;
 }
@@ -126,7 +126,7 @@
 
 .subtitle {
   font-size: 1.125rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0;
   font-weight: 400;
   opacity: 0.8;
@@ -145,7 +145,7 @@
   padding: 0.75rem 1.5rem;
   border: none;
   background: transparent;
-  color: #6c757d;
+  color: var(--text-secondary);
   border-radius: 8px;
   font-size: 0.9rem;
   font-weight: 500;
@@ -225,7 +225,7 @@
 
 .kpiContent h3 {
   font-size: 0.9rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
   font-weight: 500;
   text-transform: uppercase;
@@ -235,7 +235,7 @@
 .kpiValue {
   font-size: 2rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   line-height: 1;
 }
@@ -268,7 +268,7 @@
 
 .chartSection h3 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1.5rem 0;
   font-weight: 600;
 }
@@ -295,7 +295,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-size: 1.1rem;
   text-align: center;
 }
@@ -310,7 +310,7 @@
 
 .insightsSection h3 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1.5rem 0;
   font-weight: 600;
 }
@@ -347,7 +347,7 @@
 
 .insightCard p {
   font-size: 1.1rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0;
   font-weight: 500;
 }
@@ -362,7 +362,7 @@
 
 .recommendationsSection h3 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1.5rem 0;
   font-weight: 600;
 }
@@ -404,7 +404,7 @@
 
 .recommendation p {
   font-size: 1rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0;
   line-height: 1.6;
   font-weight: 500;
@@ -475,7 +475,7 @@
 }
 
 .summaryCard {
-  background: white;
+  background: var(--bg-card);
   padding: 1.5rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -503,7 +503,7 @@
 
 .cardContent h3 {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
   font-weight: 500;
 }
@@ -511,7 +511,7 @@
 .cardValue {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
 }
 
@@ -534,12 +534,12 @@
 
 .period {
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   display: block;
 }
 
 .chartSection {
-  background: white;
+  background: var(--bg-card);
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -548,7 +548,7 @@
 
 .chartSection h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
@@ -569,7 +569,7 @@
   justify-content: space-between;
   padding: 0.5rem 0;
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-weight: 500;
   min-width: 60px;
   text-align: right;
@@ -578,7 +578,7 @@
 .graphArea {
   flex: 1;
   background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 1rem;
   min-height: 300px;
@@ -611,12 +611,12 @@
 .xAxisTick {
   width: 1px;
   height: 8px;
-  background-color: #6c757d;
+  background-color: var(--text-secondary);
 }
 
 .xAxisDate {
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-weight: 500;
   white-space: nowrap;
   transform: rotate(-45deg);
@@ -632,9 +632,9 @@
 
 .breakdownItem {
   padding: 1rem;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: #f8f9fa;
+  background: var(--bg-app);
 }
 
 .fuelHeader {
@@ -646,7 +646,7 @@
 
 .fuelName {
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .fuelPercentage {
@@ -675,12 +675,12 @@
 
 .fuelValue {
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-primary);
   text-align: right;
 }
 
 .metricsSection {
-  background: white;
+  background: var(--bg-card);
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -689,7 +689,7 @@
 
 .metricsSection h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
@@ -701,7 +701,7 @@
 }
 
 .metricCard {
-  background: #f8f9fa;
+  background: var(--bg-app);
   padding: 1.5rem;
   border-radius: 8px;
   text-align: center;
@@ -710,7 +710,7 @@
 
 .metricCard h4 {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
   font-weight: 500;
 }
@@ -718,17 +718,17 @@
 .metricCard p {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.25rem 0;
 }
 
 .metricCard small {
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-secondary);
 }
 
 .trendSection {
-  background: white;
+  background: var(--bg-card);
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -737,7 +737,7 @@
 
 .trendSection h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
@@ -755,14 +755,14 @@
   flex-direction: column;
   align-items: center;
   padding: 0.5rem;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
-  background: #f8f9fa;
+  background: var(--bg-app);
 }
 
 .trendDate {
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin-bottom: 0.25rem;
   text-align: center;
 }
@@ -770,7 +770,7 @@
 .trendValue {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
   text-align: center;
 }
@@ -793,7 +793,7 @@
 }
 
 .insightsSection {
-  background: white;
+  background: var(--bg-card);
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -801,7 +801,7 @@
 
 .insightsSection h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
@@ -814,9 +814,9 @@
 
 .insightCard {
   padding: 1.5rem;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: #f8f9fa;
+  background: var(--bg-app);
   display: flex;
   gap: 1rem;
 }
@@ -835,14 +835,14 @@
 
 .insightCard h4 {
   font-size: 1rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   font-weight: 600;
 }
 
 .insightCard p {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   line-height: 1.6;
   margin: 0;
 }

@@ -45,7 +45,7 @@
 }
 
 .primaryBtn {
-  background: white;
+  background: var(--bg-card);
   color: #667eea;
   border: none;
   padding: 1rem 2rem;
@@ -74,14 +74,14 @@
 }
 
 .secondaryBtn:hover {
-  background: white;
+  background: var(--bg-card);
   color: #667eea;
   transform: translateY(-2px);
 }
 
 .features {
   padding: 5rem 2rem;
-  background-color: #f8f9fa;
+  background-color: var(--bg-content);
 }
 
 .container {
@@ -91,7 +91,7 @@
 
 .sectionTitle {
   font-size: 2.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   text-align: center;
   margin-bottom: 3rem;
   font-weight: 700;
@@ -104,7 +104,7 @@
 }
 
 .featureCard {
-  background: white;
+  background: var(--bg-card);
   padding: 2.5rem 2rem;
   border-radius: 12px;
   text-align: center;
@@ -125,13 +125,13 @@
 
 .featureCard h3 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1rem;
   font-weight: 600;
 }
 
 .featureCard p {
-  color: #6c757d;
+  color: var(--text-secondary);
   line-height: 1.6;
   font-size: 1rem;
   margin-bottom: 1.5rem;

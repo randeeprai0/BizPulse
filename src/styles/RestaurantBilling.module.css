@@ -1,6 +1,6 @@
 .billing {
   padding: 2rem;
-  background-color: #f8f9fa;
+  background-color: var(--bg-content);
   min-height: 100vh;
 }
 
@@ -12,7 +12,7 @@
 .searchInput {
   width: 100%;
   padding: 1rem;
-  border: 2px solid #e9ecef;
+  border: 2px solid var(--border-color);
   border-radius: 12px;
   font-size: 1rem;
   transition: all 0.3s ease;
@@ -29,8 +29,8 @@
   top: 100%;
   left: 0;
   right: 0;
-  background: white;
-  border: 1px solid #e9ecef;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   max-height: 300px;
@@ -46,7 +46,7 @@
 }
 
 .searchResult:hover {
-  background: #f8f9fa;
+  background: var(--bg-app);
 }
 
 .searchResult div {
@@ -57,12 +57,12 @@
 }
 
 .searchResult strong {
-  color: #2c3e50;
+  color: var(--text-primary);
   font-weight: 600;
 }
 
 .searchResult span {
-  color: #6c757d;
+  color: var(--text-secondary);
   font-size: 0.875rem;
 }
 
@@ -79,7 +79,7 @@
 .noResults {
   padding: 1.5rem;
   text-align: center;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-style: italic;
 }
 
@@ -99,14 +99,14 @@
 
 .header h1 {
   font-size: 2.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   font-weight: 700;
 }
 
 .subtitle {
   font-size: 1.125rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0;
   font-weight: 400;
 }
@@ -117,7 +117,7 @@
 }
 
 .stat {
-  background: white;
+  background: var(--bg-card);
   padding: 1rem 1.5rem;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -134,7 +134,7 @@
 
 .stat span:last-child {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-weight: 500;
 }
 
@@ -145,7 +145,7 @@
 }
 
 .menuSection {
-  background: white;
+  background: var(--bg-card);
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   padding: 2rem;
@@ -155,7 +155,7 @@
 
 .menuSection h2 {
   font-size: 1.5rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1.5rem 0;
   font-weight: 600;
 }
@@ -169,14 +169,14 @@
 
 .categoryTab {
   padding: 0.5rem 1rem;
-  border: 1px solid #e9ecef;
-  background: white;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
   border-radius: 20px;
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
-  color: #6c757d;
+  color: var(--text-secondary);
 }
 
 .categoryTab:hover {
@@ -201,9 +201,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 12px;
-  background: #f8f9fa;
+  background: var(--bg-app);
   transition: all 0.3s ease;
 }
 
@@ -220,14 +220,14 @@
 
 .itemInfo h4 {
   font-size: 1rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.25rem 0;
   font-weight: 600;
 }
 
 .itemInfo p {
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
 }
 
@@ -269,7 +269,7 @@
 .cart,
 .paymentSection,
 .billSummary {
-  background: white;
+  background: var(--bg-card);
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
@@ -280,7 +280,7 @@
 .paymentSection h3,
 .billSummary h3 {
   font-size: 1.25rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1rem 0;
   font-weight: 600;
 }
@@ -293,7 +293,7 @@
 
 .input {
   padding: 0.75rem;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 1rem;
   transition: border-color 0.3s ease;
@@ -306,7 +306,7 @@
 
 .emptyCart {
   text-align: center;
-  color: #6c757d;
+  color: var(--text-secondary);
   padding: 2rem;
   font-style: italic;
 }
@@ -321,22 +321,22 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   margin-bottom: 0.5rem;
-  background: #f8f9fa;
+  background: var(--bg-app);
 }
 
 .itemDetails h4 {
   font-size: 0.875rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 0.25rem 0;
   font-weight: 600;
 }
 
 .itemDetails span {
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-secondary);
 }
 
 .quantityControls {
@@ -348,8 +348,8 @@
 .quantityBtn {
   width: 30px;
   height: 30px;
-  border: 1px solid #e9ecef;
-  background: white;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
   border-radius: 50%;
   font-size: 1rem;
   cursor: pointer;
@@ -381,7 +381,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
-  color: #495057;
+  color: var(--text-secondary);
   cursor: pointer;
 }
 
@@ -404,7 +404,7 @@
   align-items: center;
   padding: 0.5rem 0;
   font-size: 0.875rem;
-  color: #495057;
+  color: var(--text-secondary);
 }
 
 .totalRow {
@@ -412,7 +412,7 @@
   margin-top: 0.5rem;
   padding-top: 1rem;
   font-size: 1.125rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -508,7 +508,7 @@
 }
 
 .ordersInfo {
-  background: white;
+  background: var(--bg-card);
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
@@ -517,7 +517,7 @@
 
 .ordersInfo h3 {
   font-size: 1.25rem;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 0 0 1rem 0;
   font-weight: 600;
 }
@@ -535,19 +535,19 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem;
-  background: #f8f9fa;
-  border: 1px solid #e9ecef;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.875rem;
 }
 
 .orderItem span:first-child {
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .orderItem span:nth-child(2) {
-  color: #6c757d;
+  color: var(--text-secondary);
 }
 
 .orderItem span:last-child {
