@@ -2,8 +2,8 @@ import Styles from '../styles/Login.module.css'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { signInWithEmailAndPassword } from 'firebase/auth'
-import { doc, getDoc } from 'firebase/firestore'
-import { auth, db } from '../firebase'
+import { auth } from '../firebase'
+import { getUserProfile } from '../services/firebaseService'
 
 const Login = () => {
     const navigate = useNavigate();
@@ -36,12 +36,10 @@ const Login = () => {
             const user = userCredential.user;
             
             // 2. Get user profile from Firestore
-            const userDoc = await getDoc(doc(db, 'users', user.uid));
-            if (!userDoc.exists()) {
-                throw new Error("User profile not found in database.");
+            const userProfile = await getUserProfile(user.uid);
+            if (!userProfile) {
+                throw new Error('User profile not found in database.');
             }
-            
-            const userProfile = userDoc.data();
             
             // 3. Store locally for app use
             const userData = {

@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Styles from '../styles/Signup.module.css'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
-import { doc, setDoc } from 'firebase/firestore'
-import { auth, db } from '../firebase'
+import { auth } from '../firebase'
+import { createUserProfile } from '../services/firebaseService'
 
 const Signup = () => {
     const navigate = useNavigate();
@@ -112,14 +112,14 @@ const Signup = () => {
                 joinDate: new Date().toISOString().split('T')[0],
                 lastLogin: new Date().toLocaleString()
             };
-            
-            await setDoc(doc(db, 'users', user.uid), userProfile);
+
+            const savedProfile = await createUserProfile(user.uid, userProfile);
             
             // 3. Store locally for immediate app use
             const userData = {
                 id: user.uid,
                 userId: user.uid,
-                ...userProfile
+                ...savedProfile
             };
             localStorage.setItem('userData', JSON.stringify(userData));
             localStorage.setItem('isLoggedIn', 'true');
