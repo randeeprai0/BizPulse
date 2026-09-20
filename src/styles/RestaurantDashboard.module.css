@@ -1,6 +1,6 @@
 .restaurantDashboard {
   padding: 2rem;
-  background-color: var(--bg-content);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 1));
   min-height: 100vh;
 }
 
@@ -16,6 +16,11 @@
   margin-bottom: 2rem;
   flex-wrap: wrap;
   gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.5);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
 }
 
 .header h1 {
@@ -33,12 +38,13 @@
 }
 
 .businessBadge {
-  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  background: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
   color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: 25px;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
+  box-shadow: 0 14px 24px rgba(249, 115, 22, 0.22);
 }
 
 .businessBadge span {
@@ -53,30 +59,33 @@
 }
 
 .kpiCard {
-  background: var(--bg-card);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.92));
   padding: 1.5rem;
-  border-radius: 16px;
-  box-shadow: var(--shadow);
+  border-radius: 18px;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
   display: flex;
   align-items: center;
   gap: 1rem;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  border: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 .kpiCard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 22px 42px rgba(15, 23, 42, 0.22);
+  border-color: rgba(249, 115, 22, 0.26);
 }
 
 .kpiIcon {
   font-size: 3rem;
-  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  background: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
   width: 80px;
   height: 80px;
-  border-radius: 12px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 14px 28px rgba(249, 115, 22, 0.18);
 }
 
 .kpiContent h3 {
@@ -96,10 +105,10 @@
 .kpiChange {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #28a745;
-  background-color: #d4edda;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.12);
   padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
 .popularItems {

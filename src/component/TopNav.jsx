@@ -1,4 +1,4 @@
-import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
+import { Routes, Route, Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import Home from './Home'
 import BusinessDashboard from './BusinessDashboard'
@@ -28,21 +28,22 @@ import About from './About'
 import Contact from './Contact'
 import Login from './Login'
 import Signup from './Signup'
+import PetrolOperations from './PetrolOperations'
 import AuthGuard from './AuthGuard'
+import DeveloperView from './DeveloperView'
 import Styles from '../styles/TopNav.module.css'
 import { getTheme, setTheme } from '../utils/theme'
 
 const TopNav = () => {
-    const location = useLocation();
-    const navigate = useNavigate();
-    const [searchQuery, setSearchQuery] = useState('');
     const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [themeMode, setThemeMode] = useState('system');
+    const [themeMode, setThemeMode] = useState(() => (
+        document.documentElement.getAttribute('data-theme') || getTheme()
+    ));
 
     useEffect(() => {
-        setThemeMode(getTheme());
+        setThemeMode(document.documentElement.getAttribute('data-theme') || getTheme());
         const handleThemeChange = () => {
-            setThemeMode(getTheme());
+            setThemeMode(document.documentElement.getAttribute('data-theme') || 'light');
         };
         window.addEventListener('themeChanged', handleThemeChange);
         return () => window.removeEventListener('themeChanged', handleThemeChange);
@@ -50,24 +51,24 @@ const TopNav = () => {
 
     const handleQuickThemeToggle = () => {
         const current = getTheme();
-        let next = 'light';
-        if (current === 'light') {
-            next = 'dark';
-        } else if (current === 'dark') {
-            next = 'system';
-        }
+        const activeTheme = current === 'system'
+            ? document.documentElement.getAttribute('data-theme') || 'light'
+            : current;
+        const next = activeTheme === 'dark' ? 'light' : 'dark';
         setTheme(next);
     };
 
     useEffect(() => {
         const loginStatus = localStorage.getItem('isLoggedIn');
-        setIsLoggedIn(loginStatus === 'true');
+        const developerMode = localStorage.getItem('developerMode') === 'true';
+        setIsLoggedIn(loginStatus === 'true' || developerMode);
     }, []);
 
     useEffect(() => {
         const handleStorageChange = () => {
             const loginStatus = localStorage.getItem('isLoggedIn');
-            setIsLoggedIn(loginStatus === 'true');
+            const developerMode = localStorage.getItem('developerMode') === 'true';
+            setIsLoggedIn(loginStatus === 'true' || developerMode);
         };
 
         window.addEventListener('storage', handleStorageChange);
@@ -75,7 +76,8 @@ const TopNav = () => {
         // Also check periodically for same-tab updates
         const interval = setInterval(() => {
             const loginStatus = localStorage.getItem('isLoggedIn');
-            setIsLoggedIn(loginStatus === 'true');
+            const developerMode = localStorage.getItem('developerMode') === 'true';
+            setIsLoggedIn(loginStatus === 'true' || developerMode);
         }, 1000);
 
         return () => {
@@ -83,15 +85,6 @@ const TopNav = () => {
             clearInterval(interval);
         };
     }, []);
-
-    const handleProtectedNavigation = (path) => {
-        if (!isLoggedIn) {
-            alert('Please create an account or login to access this page.');
-            navigate('/Signup');
-        } else {
-            navigate(path);
-        }
-    };
 
     return (
         <>
@@ -110,17 +103,16 @@ const TopNav = () => {
                 <button 
                     className={Styles.themeToggleBtn} 
                     onClick={handleQuickThemeToggle}
-                    title={`Theme: ${themeMode.charAt(0).toUpperCase() + themeMode.slice(1)} (Click to switch)`}
-                    aria-label="Toggle App Theme"
+                    title={`${themeMode === 'dark' ? 'Night' : 'Day'} mode (Click to switch)`}
+                    aria-label={`Switch to ${themeMode === 'dark' ? 'day' : 'night'} mode`}
                 >
-                    {themeMode === 'light' && '☀️'}
-                    {themeMode === 'dark' && '🌙'}
-                    {themeMode === 'system' && '⚙️'}
+                    {themeMode === 'dark' ? '🌙' : '☀️'}
                 </button>
             </div>
             <div className={Styles['nav-content']}>
             <Routes>
                 <Route path="/" element={<Home />} />
+                <Route path="/developer" element={<DeveloperView />} />
                 <Route path="/dashboard" element={
                     <AuthGuard>
                         <BusinessDashboard />
@@ -144,6 +136,11 @@ const TopNav = () => {
                 <Route path="/sales-upload" element={
                     <AuthGuard>
                         <SalesUpload />
+                    </AuthGuard>
+                } />
+                <Route path="/petrol-operations" element={
+                    <AuthGuard>
+                        <PetrolOperations />
                     </AuthGuard>
                 } />
                 <Route path="/analytics" element={

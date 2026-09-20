@@ -11,12 +11,11 @@ const RestaurantBilling = () => {
     const [paymentMethod, setPaymentMethod] = useState('cash');
     const [discount, setDiscount] = useState(0);
     const [couponCode, setCouponCode] = useState('');
-    const [menuItems, setMenuItems] = useState([]);
     const [customers, setCustomers] = useState([]);
     const [customerSearch, setCustomerSearch] = useState('');
     const [previousOrders, setPreviousOrders] = useState([]);
     const [restaurantName, setRestaurantName] = useState('');
-    const [currentUserId, setCurrentUserId] = useState('');
+    const [, setCurrentUserId] = useState('');
     const [selectedOrders, setSelectedOrders] = useState([]);
     const [showOrderSelection, setShowOrderSelection] = useState(false);
     const [gstRate, setGstRate] = useState(5); // Default GST rate, can be updated from settings
@@ -161,16 +160,6 @@ const RestaurantBilling = () => {
         });
         setCustomerSearch('');
         loadCustomerOrders(customer.phone);
-    };
-
-    const selectPreviousOrder = (order) => {
-        setCustomerInfo({
-            name: order.customerName,
-            phone: order.customerPhone,
-            tableNumber: order.tableNumber || ''
-        });
-        setCart(order.items);
-        setCustomerSearch('');
     };
 
     const loadCustomerOrders = (phone) => {

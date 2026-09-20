@@ -1,7 +1,10 @@
 .contact {
-  padding: 2rem;
-  background-color: var(--bg-content);
   min-height: 100vh;
+  padding: 2rem 1.25rem 4rem;
+  background:
+    radial-gradient(circle at top left, rgba(96, 165, 250, 0.18), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.16), transparent 32%),
+    linear-gradient(180deg, #0f172a 0%, #111827 42%, #1e1b4b 100%);
 }
 
 .container {
@@ -10,125 +13,144 @@
 }
 
 .title {
-  font-size: 2.5rem;
-  color: var(--text-primary);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  color: #f8fafc;
   text-align: center;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
+  margin-bottom: 0.6rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
 }
 
 .subtitle {
-  font-size: 1.125rem;
-  color: var(--text-secondary);
+  font-size: 1.08rem;
+  color: rgba(191, 219, 254, 0.8);
   text-align: center;
   margin-bottom: 3rem;
 }
 
 .contactGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.contactInfo h2 {
-  font-size: 1.75rem;
-  color: var(--text-primary);
-  margin-bottom: 2rem;
-  font-weight: 600;
+.contactInfo,
+.contactForm {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+}
+
+.contactInfo h2,
+.contactForm h2 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  color: #f8fafc;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 .infoItem {
-  margin-bottom: 2rem;
+  margin-bottom: 1.6rem;
 }
 
 .infoItem h3 {
-  font-size: 1.125rem;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  color: #f8fafc;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
 }
 
 .infoItem p {
-  color: var(--text-secondary);
-  line-height: 1.6;
+  color: rgba(226, 232, 240, 0.78);
+  line-height: 1.7;
   margin: 0;
 }
 
-.contactForm h2 {
-  font-size: 1.75rem;
-  color: var(--text-primary);
-  margin-bottom: 2rem;
-  font-weight: 600;
-}
-
 .form {
-  background: var(--bg-card);
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 18px;
+  padding: 1.5rem;
 }
 
 .formGroup {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
 }
 
 .formGroup label {
   display: block;
-  font-weight: 500;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
 }
 
 .formGroup input,
 .formGroup textarea {
   width: 100%;
-  padding: 0.75rem;
-  border: 2px solid var(--border-color);
-  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
   font-size: 1rem;
-  transition: border-color 0.3s ease;
+  background: rgba(15, 23, 42, 0.6);
+  color: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+  color: rgba(148, 163, 184, 0.8);
 }
 
 .formGroup input:focus,
 .formGroup textarea:focus {
   outline: none;
-  border-color: #3498db;
+  border-color: rgba(96, 165, 250, 0.8);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+}
+
+.formGroup textarea {
+  resize: vertical;
+  min-height: 120px;
 }
 
 .submitBtn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  width: 100%;
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
   color: white;
   border: none;
-  padding: 0.875rem 2rem;
-  border-radius: 6px;
+  padding: 0.92rem 1rem;
+  border-radius: 12px;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 14px 28px rgba(96, 165, 250, 0.22);
 }
 
 .submitBtn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 18px 32px rgba(96, 165, 250, 0.28);
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .contact {
-    padding: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
-  
-  .title {
-    font-size: 2rem;
-  }
-  
+
   .contactGrid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.2rem;
   }
-  
+
+  .contactInfo,
+  .contactForm,
   .form {
-    padding: 1.5rem;
+    padding: 1.2rem;
   }
 }

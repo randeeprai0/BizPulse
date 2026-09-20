@@ -235,6 +235,10 @@ const Login = () => {
                                 Sign up
                             </button>
                         </p>
+                        <button type="button" className={Styles.developerLink} onClick={() => navigate('/developer')}>
+                            <span aria-hidden="true">&lt;/&gt;</span>
+                            Explore developer view
+                        </button>
                     </form>
                 </div>
             </div>

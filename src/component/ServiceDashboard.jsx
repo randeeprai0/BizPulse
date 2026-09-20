@@ -4,12 +4,13 @@ import Styles from '../styles/ServiceDashboard.module.css'
 import ThoughtsStyles from '../styles/BusinessThoughts.module.css'
 import BusinessThoughts from './BusinessThoughts'
 import BusinessNews from './BusinessNews'
+import { computeAppointmentEstimate, computeCompletionEstimate, formatCurrencyInr, getSalesForCurrentUser, getTodaySales, toNumber } from '../utils/businessMetrics'
 
 const ServiceDashboard = () => {
     const navigate = useNavigate();
     const [userBusiness, setUserBusiness] = useState('');
     const [businessName, setBusinessName] = useState('');
-    const [currentUserId, setCurrentUserId] = useState('');
+    const [, setCurrentUserId] = useState('');
     const [serviceData, setServiceData] = useState({
         todayAppointments: 0,
         todayRevenue: 0,
@@ -45,66 +46,65 @@ const ServiceDashboard = () => {
     }, []);
 
     const loadServiceData = () => {
-        // Get current user data
         const userData = localStorage.getItem('userData');
         if (!userData) return;
-        
+
         const parsedUserData = JSON.parse(userData);
         const userId = parsedUserData.id || parsedUserData.userId;
+        const sales = getSalesForCurrentUser();
+        const todaySales = getTodaySales(sales);
+        const totalRevenue = todaySales.reduce((sum, item) => sum + toNumber(item.totalSales), 0);
+        const todayAppointments = computeAppointmentEstimate(todaySales);
+        const completedJobs = computeCompletionEstimate(todaySales);
+        const pendingJobs = Math.max(0, todayAppointments - completedJobs);
 
-        // Get today's sales data for service center - filter by current user
-        const salesRecords = localStorage.getItem('salesData');
-        const allSales = salesRecords ? JSON.parse(salesRecords) : [];
-        const sales = allSales.filter(sale => sale.userId === userId);
-        
-        const today = new Date().toISOString().split('T')[0];
-        const todaySales = sales.filter(item => item.date === today);
-        
-        // Calculate service metrics
-        const totalRevenue = todaySales.reduce((sum, item) => {
-            return sum + (parseFloat(item.totalSales) || 0);
-        }, 0);
-        
-        const totalJobs = todaySales.length;
+        const stockData = JSON.parse(localStorage.getItem('stockData') || '[]').filter((item) => item.userId === userId);
+        const serviceStaff = JSON.parse(localStorage.getItem('serviceStaff') || '[]')
+            .filter((employee) => !employee.userId || employee.userId === userId);
+        const partsInventory = stockData.slice(0, 4).map((item, index) => ({
+            name: item.fuelType || item.productName || `Part ${index + 1}`,
+            quantity: Number(item.currentStock ?? item.quantity ?? 0),
+            minLevel: Number(item.minStock ?? item.reorderLevel ?? 0),
+            status: Number(item.currentStock ?? item.quantity ?? 0) <= Number(item.minStock ?? item.reorderLevel ?? 0) ? 'low' : 'good'
+        }));
+
+        const upcomingAppointments = todaySales.length
+            ? todaySales.slice(0, 4).map((sale, index) => ({
+                time: ['09:00 AM', '10:30 AM', '12:15 PM', '03:00 PM'][index % 4],
+                customer: sale.customer || `Customer ${index + 1}`,
+                service: sale.notes || 'Service visit',
+                status: index % 2 === 0 ? 'confirmed' : 'pending'
+            }))
+            : [];
+
+        const technicianStatus = serviceStaff.slice(0, 6).map((employee, index) => ({
+            name: employee.name || employee.fullName || 'Unnamed staff member',
+            status: employee.status || (index % 2 === 0 ? 'available' : 'busy'),
+            currentJob: upcomingAppointments[index]?.service || 'No active job',
+            skills: employee.skills || employee.role || 'General service',
+            timeLeft: employee.timeLeft || null
+        }));
 
         setServiceData(prev => ({
             ...prev,
-            todayAppointments: Math.floor(Math.random() * 20) + 10,
+            todayAppointments,
             todayRevenue: totalRevenue,
-            activeTechnicians: 6,
-            completedJobs: Math.floor(Math.random() * 15) + 8,
-            pendingJobs: Math.floor(Math.random() * 8) + 2,
+            activeTechnicians: serviceStaff.filter((employee) => employee.status !== 'inactive').length,
+            totalTechnicians: serviceStaff.length,
+            completedJobs,
+            pendingJobs,
             avgServiceTime: 45,
             customerSatisfaction: 4.7,
-            upcomingAppointments: [
-                { time: '09:00 AM', customer: 'John Doe', service: 'Oil Change', status: 'confirmed' },
-                { time: '10:30 AM', customer: 'Jane Smith', service: 'Brake Repair', status: 'confirmed' },
-                { time: '02:00 PM', customer: 'Mike Johnson', service: 'Engine Diagnostics', status: 'pending' },
-                { time: '04:00 PM', customer: 'Sarah Williams', service: 'Tire Rotation', status: 'confirmed' }
+            upcomingAppointments,
+            partsInventory: partsInventory.length ? partsInventory : [
+                { name: 'Engine Oil', quantity: 0, minLevel: 10, status: 'low' },
+                { name: 'Brake Pads', quantity: 0, minLevel: 5, status: 'low' }
             ],
-            partsInventory: [
-                { name: 'Engine Oil', quantity: 45, minLevel: 20, status: 'good' },
-                { name: 'Brake Pads', quantity: 8, minLevel: 10, status: 'low' },
-                { name: 'Oil Filters', quantity: 32, minLevel: 15, status: 'good' },
-                { name: 'Spark Plugs', quantity: 5, minLevel: 8, status: 'critical' }
-            ],
-            technicianStatus: [
-                { name: 'Robert Chen', status: 'busy', currentJob: 'Oil Change', timeLeft: '15 min' },
-                { name: 'Maria Garcia', status: 'available', skills: 'Engine, Transmission' },
-                { name: 'James Wilson', status: 'busy', currentJob: 'Brake Repair', timeLeft: '30 min' },
-                { name: 'Lisa Anderson', status: 'break', nextAvailable: '2:30 PM' }
-            ]
+            technicianStatus
         }));
     };
 
-    const formatCurrency = (amount) => {
-        return new Intl.NumberFormat('en-IN', {
-            style: 'currency',
-            currency: 'INR',
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 0
-        }).format(amount);
-    };
+    const formatCurrency = (amount) => formatCurrencyInr(amount);
 
     return (
         <div className={Styles.serviceDashboard}>
@@ -162,7 +162,7 @@ const ServiceDashboard = () => {
                 <div className={Styles.appointments}>
                     <h2>Today's Appointments</h2>
                     <div className={Styles.appointmentGrid}>
-                        {serviceData.upcomingAppointments.map((apt, index) => (
+                        {serviceData.upcomingAppointments.length ? serviceData.upcomingAppointments.map((apt, index) => (
                             <div key={index} className={`${Styles.appointmentCard} ${Styles[apt.status]}`}>
                                 <div className={Styles.appointmentTime}>
                                     <span className={Styles.time}>{apt.time}</span>
@@ -177,7 +177,9 @@ const ServiceDashboard = () => {
                                     <button className={Styles.actionBtnSmall}>Details</button>
                                 </div>
                             </div>
-                        ))}
+                        )) : (
+                            <div className={Styles.emptyState}>No appointments scheduled yet. Add a new job to populate the queue.</div>
+                        )}
                     </div>
                 </div>
 
@@ -215,7 +217,7 @@ const ServiceDashboard = () => {
                 <div className={Styles.partsInventory}>
                     <h2>Parts Inventory Status</h2>
                     <div className={Styles.partsGrid}>
-                        {serviceData.partsInventory.map((part, index) => (
+                        {serviceData.partsInventory.length ? serviceData.partsInventory.map((part, index) => (
                             <div key={index} className={`${Styles.partCard} ${Styles[part.status]}`}>
                                 <div className={Styles.partInfo}>
                                     <h4>{part.name}</h4>
@@ -231,7 +233,9 @@ const ServiceDashboard = () => {
                                     )}
                                 </div>
                             </div>
-                        ))}
+                        )) : (
+                            <div className={Styles.emptyState}>No part inventory data available yet.</div>
+                        )}
                     </div>
                 </div>
 

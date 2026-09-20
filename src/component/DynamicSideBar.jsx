@@ -16,10 +16,14 @@ import {
     FaBoxOpen,
     FaWrench,
     FaCalendarAlt,
-    FaCog
+    FaCog,
+    FaChevronLeft,
+    FaChevronRight,
+    FaBuilding,
+    FaStore
 } from 'react-icons/fa'
 
-const DynamicSideBar = () => {
+const DynamicSideBar = ({ collapsed = false, onToggle }) => {
     const location = useLocation();
     const [userBusiness, setUserBusiness] = useState('');
     const [menuItems, setMenuItems] = useState([]);
@@ -42,6 +46,7 @@ const DynamicSideBar = () => {
                     case 'petrol-pump':
                         setMenuItems([
                             { name: 'Dashboard', path: '/dashboard', icon: <FaHome /> },
+                            { name: 'Operations', path: '/petrol-operations', icon: <FaClipboardList /> },
                             { name: 'Fuel Sales', path: '/fuel-sales', icon: <FaGasPump /> },
                             { name: 'Stock Management', path: '/stock-management', icon: <FaBoxes /> },
                             { name: 'Reports', path: '/reports', icon: <FaFileAlt /> },
@@ -114,13 +119,13 @@ const DynamicSideBar = () => {
 
     const getBusinessIcon = (businessType) => {
         const icons = {
-            'petrol-pump': '⛽',
-            'restaurant': '🍽️',
-            'retail': '🏪',
-            'service': '🔧',
-            'multi-business': '🏢'
+            'petrol-pump': <FaGasPump />,
+            'restaurant': <FaUtensils />,
+            'retail': <FaStore />,
+            'service': <FaWrench />,
+            'multi-business': <FaBuilding />
         };
-        return icons[businessType] || '🏢';
+        return icons[businessType] || <FaBuilding />;
     };
 
     const getBusinessName = (businessType) => {
@@ -135,9 +140,20 @@ const DynamicSideBar = () => {
     };
 
     return (
-        <div className={Styles.sidebar}>
+        <aside className={`${Styles.sidebar} ${collapsed ? Styles.collapsed : ''}`}>
             <div className={Styles.sidebarHeader}>
-                <h3>Business Menu</h3>
+                <div className={Styles.sidebarTitleRow}>
+                    <h3>Business Menu</h3>
+                    <button
+                        type="button"
+                        className={Styles.collapseButton}
+                        onClick={onToggle}
+                        aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                        title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                    >
+                        {collapsed ? <FaChevronRight /> : <FaChevronLeft />}
+                    </button>
+                </div>
                 <div className={Styles.businessType} data-business={userBusiness}>
                     {getBusinessIcon(userBusiness)} {getBusinessName(userBusiness)}
                 </div>
@@ -159,14 +175,14 @@ const DynamicSideBar = () => {
 
             <div className={Styles.sidebarFooter}>
                 <div className={Styles.userInfo}>
-                    <div className={Styles.userAvatar}>👤</div>
+                    <div className={Styles.userAvatar}><FaUsers /></div>
                     <div className={Styles.userDetails}>
                         <p className={Styles.userName}>Business Owner</p>
                         <p className={Styles.userRole}>{getBusinessName(userBusiness)}</p>
                     </div>
                 </div>
             </div>
-        </div>
+        </aside>
     );
 };
 

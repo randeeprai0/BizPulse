@@ -5,12 +5,12 @@ const Reports = () => {
     const [salesData, setSalesData] = useState([]);
     const [stockData, setStockData] = useState([]);
     const [ordersData, setOrdersData] = useState([]);
-    const [menuData, setMenuData] = useState([]);
+    const [, setMenuData] = useState([]);
     const [purchaseData, setPurchaseData] = useState([]);
     const [reportType, setReportType] = useState('sales');
     const [dateRange, setDateRange] = useState('month');
     const [userBusiness, setUserBusiness] = useState('');
-    const [userId, setUserId] = useState('');
+    const [, setUserId] = useState('');
 
     useEffect(() => {
         loadData();

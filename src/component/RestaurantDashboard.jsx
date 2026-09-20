@@ -9,7 +9,7 @@ const RestaurantDashboard = () => {
     const navigate = useNavigate();
     const [userBusiness, setUserBusiness] = useState('');
     const [restaurantName, setRestaurantName] = useState('');
-    const [currentUserId, setCurrentUserId] = useState('');
+    const [, setCurrentUserId] = useState('');
     const [dashboardData, setDashboardData] = useState({
         todaySales: 0,
         totalOrders: 0,
@@ -26,18 +26,12 @@ const RestaurantDashboard = () => {
             const parsedData = JSON.parse(userData);
             setUserBusiness(parsedData.businessType);
             
-            // Debug logging
-            console.log('Restaurant Dashboard - Business Type:', parsedData.businessType);
-            console.log('Restaurant Dashboard - Business Name:', parsedData.businessName);
-            console.log('Restaurant Dashboard - Restaurant Name:', parsedData.restaurantName);
-            
             // Set business name with proper fallbacks
             let businessName = parsedData.businessName;
             if (!businessName) {
                 businessName = parsedData.restaurantName || 'My Restaurant';
             }
             
-            console.log('Restaurant Dashboard - Final Business Name:', businessName);
             setRestaurantName(businessName);
             setCurrentUserId(parsedData.id || parsedData.userId);
         }
@@ -54,8 +48,6 @@ const RestaurantDashboard = () => {
         const parsedUserData = JSON.parse(userData);
         const userId = parsedUserData.id || parsedUserData.userId;
 
-        console.log('Restaurant Dashboard - Loading data for userId:', userId);
-
         // Get today's orders data - filter by current user
         const orders = localStorage.getItem('restaurantOrders');
         const allOrderData = orders ? JSON.parse(orders) : [];
@@ -66,15 +58,10 @@ const RestaurantDashboard = () => {
             new Date(order.createdAt).toISOString().split('T')[0] === today
         );
         
-        console.log('Restaurant Dashboard - Today Orders:', todayOrders.length);
-        console.log('Restaurant Dashboard - All Orders:', orderData.length);
-        
         // Calculate today's total sales from orders
         const totalSales = todayOrders.reduce((sum, order) => {
             return sum + (parseFloat(order.totalAmount) || 0);
         }, 0);
-        
-        console.log('Restaurant Dashboard - Today Sales Total:', totalSales);
 
         // Get available tables
         const tables = localStorage.getItem('restaurantTables');
@@ -90,15 +77,6 @@ const RestaurantDashboard = () => {
         // Calculate profit/expense (simulated)
         const dailyExpense = totalSales * 0.4; // 40% expense
         const dailyProfit = totalSales - dailyExpense;
-
-        console.log('Restaurant Dashboard - Setting dashboard data:', {
-            todaySales: totalSales,
-            totalOrders: todayOrders.length || orderData.length,
-            availableTables,
-            lowStockAlerts,
-            dailyProfit,
-            dailyExpense
-        });
 
         setDashboardData({
             todaySales: totalSales,
@@ -144,7 +122,7 @@ const RestaurantDashboard = () => {
                     </div>
 
                     <div className={Styles.kpiCard}>
-                        <div className={Styles.kpiIcon}>�</div>
+                        <div className={Styles.kpiIcon}>📝</div>
                         <div className={Styles.kpiContent}>
                             <h3>Total Orders</h3>
                             <p>{dashboardData.totalOrders}</p>

@@ -7,8 +7,9 @@ const AuthGuard = ({ children }) => {
 
     useEffect(() => {
         const loginStatus = localStorage.getItem('isLoggedIn');
+        const developerMode = localStorage.getItem('developerMode') === 'true';
         
-        if (!loginStatus) {
+        if (loginStatus !== 'true' && !developerMode) {
             navigate('/Login');
         } else {
             setIsLoggedIn(true);

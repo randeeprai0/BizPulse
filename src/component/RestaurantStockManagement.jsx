@@ -274,7 +274,6 @@ const RestaurantStockManagement = () => {
                         <h2>⚠️ Low Stock Alerts</h2>
                         <div className={Styles.alertsGrid}>
                             {lowStockAlerts.map(item => {
-                                const status = getStockStatus(item);
                                 return (
                                     <div key={item.id} className={Styles.alertCard}>
                                         <div className={Styles.alertIcon}>⚠️</div>

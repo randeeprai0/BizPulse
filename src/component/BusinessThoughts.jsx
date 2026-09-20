@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Styles from '../styles/BusinessThoughts.module.css';
+import { FaGasPump, FaLightbulb, FaStore, FaTools, FaUtensils } from 'react-icons/fa';
 
 const thoughtsList = [
     {
@@ -161,11 +162,11 @@ const BusinessThoughts = ({ businessType }) => {
     // Get display icon based on business type
     const getIcon = () => {
         switch (businessType) {
-            case 'petrol-pump': return '⛽';
-            case 'restaurant': return '🍽️';
-            case 'retail': return '🏪';
-            case 'service': return '🔧';
-            default: return '💡';
+            case 'petrol-pump': return <FaGasPump />;
+            case 'restaurant': return <FaUtensils />;
+            case 'retail': return <FaStore />;
+            case 'service': return <FaTools />;
+            default: return <FaLightbulb />;
         }
     };
 

@@ -340,7 +340,6 @@ const StockManagement = () => {
 
         // Update in localStorage
         const allStock = JSON.parse(localStorage.getItem('stockData') || '[]');
-        const filteredAllStock = userId ? allStock.filter(item => item.userId === userId) : allStock;
         const otherUsersStock = userId ? allStock.filter(item => item.userId !== userId) : [];
         
         const updatedAllStock = [...otherUsersStock, ...updatedStock];

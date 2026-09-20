@@ -6,8 +6,9 @@ const ProtectedRoute = ({ children }) => {
 
     useEffect(() => {
         const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const developerMode = localStorage.getItem('developerMode') === 'true';
         
-        if (!isLoggedIn) {
+        if (isLoggedIn !== 'true' && !developerMode) {
             // Show alert and redirect to signup
             alert('Please create an account or login to access this page.');
             navigate('/Signup');
@@ -15,7 +16,8 @@ const ProtectedRoute = ({ children }) => {
     }, [navigate]);
 
     const isLoggedIn = localStorage.getItem('isLoggedIn');
-    return isLoggedIn ? children : null;
+    const developerMode = localStorage.getItem('developerMode') === 'true';
+    return isLoggedIn === 'true' || developerMode ? children : null;
 };
 
 export default ProtectedRoute;

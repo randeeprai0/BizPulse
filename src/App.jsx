@@ -2,12 +2,47 @@
 import './App.css'
 import TopNav from './component/TopNav'
 import DynamicSideBar from './component/DynamicSideBar'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { initTheme } from './utils/theme'
 import { onAuthStateChanged } from 'firebase/auth'
 import { doc, getDoc } from 'firebase/firestore'
 import { auth, db } from './firebase'
+
+const publicPaths = new Set(['/', '/About', '/Contact', '/Login', '/Signup', '/developer']);
+
+function AppShell({ isLoggedIn }) {
+  const location = useLocation();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => (
+    localStorage.getItem('sidebarCollapsed') === 'true'
+  ));
+  const showSidebar = isLoggedIn && !publicPaths.has(location.pathname);
+
+  const handleSidebarToggle = () => {
+    setSidebarCollapsed((collapsed) => {
+      const nextValue = !collapsed;
+      localStorage.setItem('sidebarCollapsed', String(nextValue));
+      return nextValue;
+    });
+  };
+
+  return (
+    <div className="app">
+      {showSidebar && (
+        <DynamicSideBar
+          collapsed={sidebarCollapsed}
+          onToggle={handleSidebarToggle}
+        />
+      )}
+      <div
+        className="main-content"
+        style={{ marginLeft: showSidebar ? (sidebarCollapsed ? '76px' : 'var(--sidebar-width)') : '0' }}
+      >
+        <TopNav />
+      </div>
+    </div>
+  );
+}
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -20,7 +55,8 @@ function App() {
   useEffect(() => {
     const checkLoginStatus = () => {
       const loginStatus = localStorage.getItem('isLoggedIn');
-      setIsLoggedIn(loginStatus === 'true');
+      const developerMode = localStorage.getItem('developerMode') === 'true';
+      setIsLoggedIn(loginStatus === 'true' || developerMode);
     };
 
     // Initial check
@@ -63,10 +99,15 @@ function App() {
           console.error("Error loading user profile from Firebase:", error);
         }
       } else {
-        localStorage.removeItem('isLoggedIn');
-        localStorage.removeItem('userEmail');
-        localStorage.removeItem('userData');
-        setIsLoggedIn(false);
+        const developerMode = localStorage.getItem('developerMode') === 'true';
+        if (!developerMode) {
+          localStorage.removeItem('isLoggedIn');
+          localStorage.removeItem('userEmail');
+          localStorage.removeItem('userData');
+          setIsLoggedIn(false);
+        } else {
+          setIsLoggedIn(true);
+        }
       }
     });
 
@@ -75,12 +116,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="app">
-        {isLoggedIn && <DynamicSideBar />}
-        <div className="main-content" style={{marginLeft: isLoggedIn ? 'var(--sidebar-width)' : '0'}}>
-          <TopNav />
-        </div>
-      </div>
+      <AppShell isLoggedIn={isLoggedIn} />
     </BrowserRouter>
   )
 }

@@ -67,9 +67,9 @@ const Profile = () => {
         } else {
             // Set default user data for demo
             const defaultUser = {
-                name: userEmail ? userEmail.split('@')[0] : 'John Doe',
-                email: userEmail || 'john.doe@example.com',
-                phone: '+91 98765 43210',
+                name: userEmail ? userEmail.split('@')[0] : 'Business Owner',
+                email: userEmail || '',
+                phone: '',
                 role: 'Business Manager',
                 businessName: 'My Business',
                 businessType: 'petrol-pump',
@@ -85,6 +85,7 @@ const Profile = () => {
         try {
             await signOut(auth);
             localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('developerMode');
             localStorage.removeItem('userEmail');
             localStorage.removeItem('userData');
             navigate('/Login');
