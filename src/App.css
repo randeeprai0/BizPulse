@@ -16,8 +16,23 @@
   --accent: #e87961;
   --accent-soft: rgba(232, 121, 97, 0.14);
   --success: #8bbf9b;
+  --success-soft: rgba(139, 191, 155, 0.14);
+  --success-text: #8bbf9b;
+  --danger: #e07070;
+  --danger-soft: rgba(224, 112, 112, 0.14);
+  --danger-text: #e07070;
+  --warning: #e8c46a;
+  --warning-soft: rgba(232, 196, 106, 0.14);
+  --warning-text: #e8c46a;
+  --info: #60a5fa;
+  --info-soft: rgba(96, 165, 250, 0.12);
+  --info-text: #93c5fd;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
   --shadow-hover: 0 24px 55px rgba(0, 0, 0, 0.34);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
   --transition-speed: 0.3s;
   --sidebar-width: 236px;
 }
@@ -44,14 +59,26 @@
   --bg-app: #0b0f19;
   --bg-content: #0f172a;
   --bg-card: #1e293b;
+  --bg-card-muted: #162032;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
   --border-color: #334155;
   --input-bg: #1e293b;
   --input-border: #475569;
   --table-header-bg: #0f172a;
+  --success: #6db88a;
+  --success-soft: rgba(109, 184, 138, 0.14);
+  --success-text: #6db88a;
+  --danger: #f07070;
+  --danger-soft: rgba(240, 112, 112, 0.14);
+  --danger-text: #f07070;
+  --warning: #f0c060;
+  --warning-soft: rgba(240, 192, 96, 0.14);
+  --warning-text: #f0c060;
   --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 :root[data-theme="light"] {
@@ -68,8 +95,21 @@
   --input-bg: #ffffff;
   --input-border: #cbd1d7;
   --table-header-bg: #eef1f4;
+  --success: #2d7d4e;
+  --success-soft: rgba(45, 125, 78, 0.1);
+  --success-text: #2d7d4e;
+  --danger: #c0392b;
+  --danger-soft: rgba(192, 57, 43, 0.1);
+  --danger-text: #c0392b;
+  --warning: #b07d1a;
+  --warning-soft: rgba(176, 125, 26, 0.1);
+  --warning-text: #b07d1a;
+  --info: #1d4ed8;
+  --info-soft: rgba(29, 78, 216, 0.08);
+  --info-text: #1d4ed8;
   --shadow: 0 12px 30px rgba(31, 39, 48, 0.08);
   --shadow-hover: 0 18px 38px rgba(31, 39, 48, 0.13);
+  --shadow-sm: 0 2px 8px rgba(31, 39, 48, 0.07);
 }
 
 * {
@@ -251,12 +291,16 @@ button, input, select, textarea {
   color: var(--text-primary) !important;
 }
 
-:root[data-theme="light"] [class*="Card"],
-:root[data-theme="light"] [class*="card"],
-:root[data-theme="light"] [class*="Panel"],
-:root[data-theme="light"] [class*="panel"],
-:root[data-theme="light"] [class*="Section"],
-:root[data-theme="light"] [class*="section"] {
+:root[data-theme="light"] [class*="dashboard"] [class*="Card"],
+:root[data-theme="light"] [class*="dashboard"] [class*="card"],
+:root[data-theme="light"] [class*="Dashboard"] [class*="Card"],
+:root[data-theme="light"] [class*="Dashboard"] [class*="card"],
+:root[data-theme="light"] [class*="analytics"] [class*="card"],
+:root[data-theme="light"] [class*="Analytics"] [class*="card"],
+:root[data-theme="light"] [class*="management"] [class*="card"],
+:root[data-theme="light"] [class*="Management"] [class*="card"],
+:root[data-theme="light"] [class*="transactions"] [class*="card"],
+:root[data-theme="light"] [class*="reports"] [class*="card"] {
   background: var(--bg-card) !important;
   color: var(--text-primary) !important;
   border-color: var(--border-color) !important;
@@ -381,15 +425,18 @@ textarea:focus {
 
 /* Global class-level adaptation using wildcard selectors for CSS modules */
 
-[data-theme="dark"] [class*="card"],
-[data-theme="dark"] [class*="Card"],
-[data-theme="dark"] [class*="section"],
-[data-theme="dark"] [class*="Section"],
-[data-theme="dark"] [class*="container"],
-[data-theme="dark"] [class*="Container"],
+[data-theme="dark"] [class*="dashboard"] [class*="card"],
+[data-theme="dark"] [class*="dashboard"] [class*="Card"],
+[data-theme="dark"] [class*="Dashboard"] [class*="card"],
+[data-theme="dark"] [class*="Dashboard"] [class*="Card"],
+[data-theme="dark"] [class*="analytics"] [class*="card"],
+[data-theme="dark"] [class*="management"] [class*="card"],
+[data-theme="dark"] [class*="Management"] [class*="card"],
+[data-theme="dark"] [class*="transactions"] [class*="card"],
+[data-theme="dark"] [class*="reports"] [class*="card"],
 [data-theme="dark"] [class*="chartContainer"],
 [data-theme="dark"] [class*="tableContainer"],
-[data-theme="dark"] [class*="box"],
+[data-theme="dark"] [class*="box"]:not([class*="Home_"]):not([class*="home_"]),
 [data-theme="dark"] [class*="profile"],
 [data-theme="dark"] [class*="appointments"],
 [data-theme="dark"] [class*="alertGrid"],

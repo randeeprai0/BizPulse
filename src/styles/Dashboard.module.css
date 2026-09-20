@@ -1,5 +1,5 @@
 .dashboard {
-  padding: 2rem;
+  padding: 2rem 2.5rem;
   background-color: var(--bg-content);
   min-height: 100vh;
 }
@@ -18,139 +18,139 @@
   color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 .subtitle {
-  font-size: 1.125rem;
+  font-size: 1rem;
   color: var(--text-secondary);
   margin: 0;
   font-weight: 400;
 }
 
 .sectionTitle {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   color: var(--text-primary);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-/* KPI Cards Section */
+/* ── KPI Cards ────────────────────────────────── */
 .kpiSection {
   margin-bottom: 2rem;
 }
 
 .kpiCards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
   margin-bottom: 2rem;
 }
 
 .kpiCard {
   background: var(--bg-card);
   padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   gap: 1rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .kpiCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
 }
 
 .kpiIcon {
-  font-size: 2.5rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  width: 60px;
-  height: 60px;
-  border-radius: 12px;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 8px 20px rgba(96, 165, 250, 0.18);
 }
 
 .kpiContent {
   flex: 1;
+  min-width: 0;
 }
 
 .kpiTitle {
-  font-size: 0.875rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.35rem 0;
   font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .kpiValue {
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.4rem 0;
+  letter-spacing: -0.03em;
 }
 
 .kpiChange {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
 }
 
 .kpiChange.positive {
-  color: #28a745;
-  background-color: #d4edda;
+  color: var(--success-text);
+  background-color: var(--success-soft);
 }
 
 .kpiChange.negative {
-  color: #dc3545;
-  background-color: #f8d7da;
+  color: var(--danger-text);
+  background-color: var(--danger-soft);
 }
 
-/* Charts Section */
+/* ── Charts Section ───────────────────────────── */
 .chartsSection {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-bottom: 2rem;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .chartContainer {
   background: var(--bg-card);
   padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
 }
 
 .chartTitle {
-  font-size: 1.125rem;
+  font-size: 1rem;
   color: var(--text-primary);
   margin: 0 0 1rem 0;
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.chartPlaceholder {
-  height: 300px;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-/* Table Section */
+/* ── Table Section ────────────────────────────── */
 .tableSection {
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .tableContainer {
   background: var(--bg-card);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
@@ -160,82 +160,69 @@
 }
 
 .customerTable th {
-  background: var(--bg-app);
-  padding: 1rem;
+  background: var(--table-header-bg);
+  padding: 0.875rem 1rem;
   text-align: left;
   font-weight: 600;
-  color: var(--text-primary);
-  border-bottom: 2px solid var(--border-color);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .customerTable td {
-  padding: 1rem;
+  padding: 0.875rem 1rem;
   border-bottom: 1px solid var(--border-color);
   color: var(--text-secondary);
-}
-
-.customerTable tr:hover {
-  background-color: var(--bg-content);
-}
-
-.status {
-  padding: 0.375rem 0.75rem;
-  border-radius: 20px;
   font-size: 0.875rem;
-  font-weight: 500;
+}
+
+.customerTable tr:last-child td {
+  border-bottom: none;
+}
+
+.customerTable tr:hover td {
+  background-color: var(--bg-card-muted);
+  color: var(--text-primary);
+}
+
+/* ── Status Badges ────────────────────────────── */
+.status {
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: inline-block;
 }
 
 .status.active {
-  background-color: #d4edda;
-  color: #155724;
+  background-color: var(--success-soft);
+  color: var(--success-text);
 }
 
 .status.pending {
-  background-color: #fff3cd;
-  color: #856404;
+  background-color: var(--warning-soft);
+  color: var(--warning-text);
 }
 
 .status.inactive {
-  background-color: #f8d7da;
-  color: #721c24;
+  background-color: var(--danger-soft);
+  color: var(--danger-text);
 }
 
-/* Align this legacy overview with the current dashboard surface system. */
-.dashboard {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.98));
-}
-
-.kpiCard,
-.chartContainer,
-.tableContainer {
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 18px;
-  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
-}
-
-.kpiIcon {
-  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
-  border-radius: 16px;
-  box-shadow: 0 12px 24px rgba(96, 165, 250, 0.2);
-}
-
-.businessCard {
-  background: rgba(15, 23, 42, 0.52);
-  border-left-color: #60a5fa;
-}
-
-/* Multi-Business Styles */
+/* ── Business Overview ────────────────────────── */
 .businessGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 0.875rem;
 }
 
 .businessCard {
-  background: var(--bg-app);
-  padding: 1rem;
-  border-radius: 8px;
-  border-left: 4px solid #667eea;
+  background: var(--bg-card-muted);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--info);
 }
 
 .businessHeader {
@@ -247,19 +234,20 @@
 
 .businessName {
   font-weight: 600;
+  font-size: 0.9rem;
   color: var(--text-primary);
 }
 
 .businessStatus {
-  padding: 0.25rem 0.5rem;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
 .businessStatus.active {
-  background-color: #d4edda;
-  color: #155724;
+  background-color: var(--success-soft);
+  color: var(--success-text);
 }
 
 .businessMetrics {
@@ -274,100 +262,98 @@
 
 .metricLabel {
   display: block;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  margin-bottom: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  margin-bottom: 0.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .metricValue {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
-/* Business Badges */
+/* ── Business Badges ──────────────────────────── */
 .businessBadge {
-  padding: 0.375rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.875rem;
-  font-weight: 500;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
 .businessBadge.petrolpump {
-  background-color: #fff3cd;
-  color: #856404;
+  background-color: var(--warning-soft);
+  color: var(--warning-text);
 }
 
 .businessBadge.restaurant {
-  background-color: #d4edda;
-  color: #155724;
+  background-color: var(--success-soft);
+  color: var(--success-text);
 }
 
 .businessBadge.retailstore {
-  background-color: #d1ecf1;
-  color: #0c5460;
+  background-color: var(--info-soft);
+  color: var(--info-text);
 }
 
 .businessBadge.servicecenter {
-  background-color: #f8d7da;
-  color: #721c24;
+  background-color: var(--danger-soft);
+  color: var(--danger-text);
 }
 
-/* Alert Styles */
+/* ── Alert Cards ──────────────────────────────── */
 .alertGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .alertCard {
   background: var(--bg-card);
-  padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #dc3545;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--danger);
+  box-shadow: var(--shadow-sm);
 }
 
 .alertHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.875rem;
 }
 
 .alertItem {
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: var(--text-primary);
   margin: 0;
   font-weight: 600;
 }
 
 .alertStatus {
-  padding: 0.375rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
   font-weight: 600;
 }
 
-.alertStatus.good {
-  background-color: #d4edda;
-  color: #155724;
-}
-
 .alertStatus.warning {
-  background-color: #fff3cd;
-  color: #856404;
+  background-color: var(--warning-soft);
+  color: var(--warning-text);
 }
 
 .alertStatus.critical {
-  background-color: #f8d7da;
-  color: #721c24;
+  background-color: var(--danger-soft);
+  color: var(--danger-text);
 }
 
 .alertDetails {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .alertMetric {
@@ -377,27 +363,27 @@
 }
 
 .alertLabel {
-  color: var(--text-secondary);
-  font-size: 0.875rem;
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
 }
 
 .alertValue {
   color: var(--text-primary);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
 }
 
-/* Fuel Specific Styles */
+/* ── Fuel Stock Levels ────────────────────────── */
 .stockLevels {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .stockItem {
-  background: var(--bg-app);
-  padding: 1rem;
-  border-radius: 8px;
+  background: var(--bg-card-muted);
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-sm);
 }
 
 .stockHeader {
@@ -409,65 +395,45 @@
 
 .fuelType {
   font-weight: 600;
+  font-size: 0.875rem;
   color: var(--text-primary);
 }
 
 .stockValue {
   font-weight: 700;
+  font-size: 0.875rem;
   color: var(--text-secondary);
 }
 
 .progressBar {
   width: 100%;
-  height: 8px;
-  background: #e9ecef;
-  border-radius: 4px;
+  height: 6px;
+  background: var(--border-color);
+  border-radius: 3px;
   overflow: hidden;
   margin-bottom: 0.5rem;
 }
 
 .progress {
   height: 100%;
-  background: linear-gradient(90deg, #28a745, #20c997);
-  border-radius: 4px;
-  transition: width 0.3s ease;
+  background: linear-gradient(90deg, var(--success), #34d399);
+  border-radius: 3px;
+  transition: width 0.4s ease;
 }
 
 .stockDetails {
   display: flex;
   justify-content: space-between;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
-
-.fuelBadge {
-  padding: 0.375rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.fuelBadge.petrol {
-  background-color: #fff3cd;
-  color: #856404;
-}
-
-.fuelBadge.diesel {
-  background-color: #d1ecf1;
-  color: #0c5460;
-}
-
-.fuelBadge.cng {
-  background-color: #d4edda;
-  color: #155724;
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
 }
 
 .amount {
   font-weight: 600;
-  color: #28a745;
+  color: var(--success-text);
 }
 
-/* Responsive Design */
+/* ── Responsive ───────────────────────────────── */
 @media (max-width: 1024px) {
   .chartsSection {
     grid-template-columns: 1fr;
@@ -476,19 +442,22 @@
 
 @media (max-width: 768px) {
   .dashboard {
-    padding: 1rem;
+    padding: 1.25rem 1rem;
   }
-  
+
   .kpiCards {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
-  
-  .customerTable {
-    font-size: 0.875rem;
-  }
-  
+
   .customerTable th,
   .customerTable td {
-    padding: 0.75rem 0.5rem;
+    padding: 0.75rem 0.625rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpiCards {
+    grid-template-columns: 1fr;
   }
 }

@@ -20,6 +20,17 @@ const StockManagement = () => {
         newReorderLevel: ''
     });
 
+    const formatBusinessType = (type) => {
+        const map = {
+            'petrol-pump': 'Petrol Pump',
+            'restaurant': 'Restaurant',
+            'retail': 'Retail Store',
+            'service': 'Service Center',
+            'multi-business': 'Multi-Business'
+        };
+        return map[type] || (type ? type.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Business');
+    };
+
     const getLabels = () => {
         if (userBusiness === 'retail' || userBusiness === 'restaurant') {
             return {
@@ -409,13 +420,13 @@ const StockManagement = () => {
                 <div className={Styles.header}>
                     <h1>{labels.title}</h1>
                     <div className={Styles.businessBadge}>
-                        Business Type: <span>{userBusiness}</span>
+                        {formatBusinessType(userBusiness)}
                     </div>
                 </div>
 
                 {/* Stock Management Form */}
                 <div className={Styles.formCard}>
-                    <h2>Manage {labels.title}</h2>
+                    <h2>Manage {labels.title === 'Stock Management' ? 'Fuel Stock' : labels.title}</h2>
                     <form onSubmit={handleSubmit} className={Styles.form}>
                         <div className={Styles.formRow}>
                             <div className={Styles.formGroup}>

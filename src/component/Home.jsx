@@ -67,14 +67,17 @@ const Home = () => {
                     <div className={Styles.heroGrid}>
                         <div className={Styles.heroContent}>
                             <span className={Styles.heroBadge}>Built for growing businesses</span>
-                            <h1 className={Styles.title}>One platform for every part of your business</h1>
-                            <p className={Styles.subtitle}>Run fuel, restaurant, retail, and service operations from a single intelligent dashboard.</p>
-                            <p className={Styles.description}>
-                                BizPulse brings together sales, inventory, staff, customers, and performance insights so you can manage daily operations with clarity and confidence.
+                            <h1 className={Styles.title}>
+                                One platform for{' '}
+                                <span className={Styles.titleAccent}>every part</span>{' '}
+                                of your business
+                            </h1>
+                            <p className={Styles.subtitle}>
+                                Run fuel, restaurant, retail, and service operations from a single intelligent dashboard — with live inventory, staff, and revenue insights in one place.
                             </p>
                             <div className={Styles.buttons}>
-                                <button className={Styles.primaryBtn} onClick={handleGetStarted}>Get Started</button>
-                                <button className={Styles.secondaryBtn} onClick={handleLearnMore}>Learn More</button>
+                                <button className={Styles.primaryBtn} onClick={handleGetStarted}>Get Started Free</button>
+                                <button className={Styles.secondaryBtn} onClick={handleLearnMore}>See How It Works</button>
                             </div>
                             <div className={Styles.trustRow}>
                                 <span>14k+ daily transactions</span>
@@ -96,22 +99,17 @@ const Home = () => {
                                     <em>+18.4% vs last month</em>
                                 </div>
                                 <div className={Styles.miniGrid}>
-                                    <div className={Styles.miniCard}>
-                                        <label>Sales</label>
-                                        <strong>1,286</strong>
-                                    </div>
-                                    <div className={Styles.miniCard}>
-                                        <label>Inventory</label>
-                                        <strong>92%</strong>
-                                    </div>
-                                    <div className={Styles.miniCard}>
-                                        <label>Customers</label>
-                                        <strong>462</strong>
-                                    </div>
-                                    <div className={Styles.miniCard}>
-                                        <label>Staff</label>
-                                        <strong>38</strong>
-                                    </div>
+                                    {[
+                                        { label: 'Sales', value: '1,286' },
+                                        { label: 'Inventory', value: '92%' },
+                                        { label: 'Customers', value: '462' },
+                                        { label: 'Staff', value: '38' },
+                                    ].map(({ label, value }) => (
+                                        <div key={label} className={Styles.miniCard}>
+                                            <label>{label}</label>
+                                            <strong>{value}</strong>
+                                        </div>
+                                    ))}
                                 </div>
                                 <div className={Styles.chartBars}>
                                     <span style={{ height: '38%' }} />

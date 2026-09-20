@@ -64,14 +64,15 @@
 .summaryCard {
   background: var(--bg-card);
   padding: 1.5rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .summaryCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
 }
 
 .cardIcon {
@@ -169,15 +170,16 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem 0.5rem;
-  background: #e7f3ff;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  background: var(--info-soft);
+  color: var(--info-text);
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
 .amount {
-  font-weight: 600;
-  color: #28a745;
+  font-weight: 700;
+  color: var(--success-text);
 }
 
 .metricsSection {
@@ -201,11 +203,11 @@
 }
 
 .metricCard {
-  background: var(--bg-app);
-  padding: 1.5rem;
-  border-radius: 8px;
+  background: var(--bg-card-muted);
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
   text-align: center;
-  border-left: 4px solid #667eea;
+  border-left: 3px solid var(--accent);
 }
 
 .metricCard h4 {
