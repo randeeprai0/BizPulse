@@ -1,41 +1,37 @@
-import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
-import { useState, useEffect } from 'react'
-import Home from './Home'
-import BusinessDashboard from './BusinessDashboard'
-import RestaurantDashboard from './RestaurantDashboard'
-import RetailDashboard from './RetailDashboard'
-import ServiceDashboard from './ServiceDashboard'
-import SalesUpload from './SalesUpload'
-import Analytics from './Analytics'
-import StockManagement from './StockManagement'
-import FuelSales from './FuelSales'
-import Transactions from './Transactions'
-import Reports from './Reports'
-import Settings from './Settings'
-import RestaurantOrderManagement from './RestaurantOrderManagement'
-import RestaurantBilling from './RestaurantBilling'
-import RestaurantMenuManagement from './RestaurantMenuManagement'
-import RestaurantStockManagement from './RestaurantStockManagement'
-import RestaurantStaffManagement from './RestaurantStaffManagement'
-import RestaurantTableManagement from './RestaurantTableManagement'
-import ExpenseManagement from './ExpenseManagement'
-import CustomerManagement from './CustomerManagement'
-import StaffManagement from './StaffManagement'
-import Search from './Search'
-import Notifications from './Notifications'
-import Profile from './Profile'
-import About from './About'
-import Contact from './Contact'
-import Login from './Login'
-import Signup from './Signup'
+import { Routes, Route, Link } from 'react-router-dom'
+import { lazy, Suspense, useState, useEffect } from 'react'
 import AuthGuard from './AuthGuard'
 import Styles from '../styles/TopNav.module.css'
 import { getTheme, setTheme } from '../utils/theme'
 
+const Home = lazy(() => import('./Home'))
+const BusinessDashboard = lazy(() => import('./BusinessDashboard'))
+const RestaurantDashboard = lazy(() => import('./RestaurantDashboard'))
+const RetailDashboard = lazy(() => import('./RetailDashboard'))
+const ServiceDashboard = lazy(() => import('./ServiceDashboard'))
+const SalesUpload = lazy(() => import('./SalesUpload'))
+const Analytics = lazy(() => import('./Analytics'))
+const StockManagement = lazy(() => import('./StockManagement'))
+const FuelSales = lazy(() => import('./FuelSales'))
+const Transactions = lazy(() => import('./Transactions'))
+const Reports = lazy(() => import('./Reports'))
+const Settings = lazy(() => import('./Settings'))
+const RestaurantOrderManagement = lazy(() => import('./RestaurantOrderManagement'))
+const RestaurantBilling = lazy(() => import('./RestaurantBilling'))
+const RestaurantMenuManagement = lazy(() => import('./RestaurantMenuManagement'))
+const RestaurantStockManagement = lazy(() => import('./RestaurantStockManagement'))
+const RestaurantStaffManagement = lazy(() => import('./RestaurantStaffManagement'))
+const RestaurantTableManagement = lazy(() => import('./RestaurantTableManagement'))
+const ExpenseManagement = lazy(() => import('./ExpenseManagement'))
+const CustomerManagement = lazy(() => import('./CustomerManagement'))
+const StaffManagement = lazy(() => import('./StaffManagement'))
+const Profile = lazy(() => import('./Profile'))
+const About = lazy(() => import('./About'))
+const Contact = lazy(() => import('./Contact'))
+const Login = lazy(() => import('./Login'))
+const Signup = lazy(() => import('./Signup'))
+
 const TopNav = () => {
-    const location = useLocation();
-    const navigate = useNavigate();
-    const [searchQuery, setSearchQuery] = useState('');
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [themeMode, setThemeMode] = useState('system');
 
@@ -71,27 +67,13 @@ const TopNav = () => {
         };
 
         window.addEventListener('storage', handleStorageChange);
-        
-        // Also check periodically for same-tab updates
-        const interval = setInterval(() => {
-            const loginStatus = localStorage.getItem('isLoggedIn');
-            setIsLoggedIn(loginStatus === 'true');
-        }, 1000);
+        window.addEventListener('bizpulse:auth-changed', handleStorageChange);
 
         return () => {
             window.removeEventListener('storage', handleStorageChange);
-            clearInterval(interval);
+            window.removeEventListener('bizpulse:auth-changed', handleStorageChange);
         };
     }, []);
-
-    const handleProtectedNavigation = (path) => {
-        if (!isLoggedIn) {
-            alert('Please create an account or login to access this page.');
-            navigate('/Signup');
-        } else {
-            navigate(path);
-        }
-    };
 
     return (
         <>
@@ -119,6 +101,7 @@ const TopNav = () => {
                 </button>
             </div>
             <div className={Styles['nav-content']}>
+            <Suspense fallback={<div className={Styles.loading}>Loading...</div>}>
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/dashboard" element={
@@ -251,6 +234,7 @@ const TopNav = () => {
                 <Route path="/Login" element={<Login />} />
                 <Route path="/Signup" element={<Signup />} />
             </Routes>
+            </Suspense>
             </div>
         </>
     );

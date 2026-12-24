@@ -124,6 +124,7 @@ const Signup = () => {
             localStorage.setItem('userData', JSON.stringify(userData));
             localStorage.setItem('isLoggedIn', 'true');
             localStorage.setItem('userEmail', formData.email);
+            window.dispatchEvent(new Event('bizpulse:auth-changed'));
             
             console.log('Signup - Stored userData:', userData);
             

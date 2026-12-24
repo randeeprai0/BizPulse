@@ -87,6 +87,7 @@ const Profile = () => {
             localStorage.removeItem('isLoggedIn');
             localStorage.removeItem('userEmail');
             localStorage.removeItem('userData');
+            window.dispatchEvent(new Event('bizpulse:auth-changed'));
             navigate('/Login');
         } catch (error) {
             console.error('Logout error:', error);

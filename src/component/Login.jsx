@@ -53,6 +53,7 @@ const Login = () => {
             localStorage.setItem('userData', JSON.stringify(userData));
             localStorage.setItem('isLoggedIn', 'true');
             localStorage.setItem('userEmail', formData.email);
+            window.dispatchEvent(new Event('bizpulse:auth-changed'));
             
             console.log('Login - Stored userData:', userData);
             
@@ -144,6 +145,7 @@ const Login = () => {
         localStorage.setItem('isLoggedIn', 'true');
         localStorage.setItem('userEmail', email);
         localStorage.setItem('userData', JSON.stringify(userData));
+        window.dispatchEvent(new Event('bizpulse:auth-changed'));
         
         // Clear any old data
         clearUserData(userData.id || userData.userId);

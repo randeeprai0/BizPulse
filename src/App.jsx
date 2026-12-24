@@ -16,29 +16,22 @@ function App() {
     initTheme();
   }, []);
 
-
   useEffect(() => {
     const checkLoginStatus = () => {
       const loginStatus = localStorage.getItem('isLoggedIn');
       setIsLoggedIn(loginStatus === 'true');
     };
 
-    // Initial check
     checkLoginStatus();
-
-    // Listen for storage changes (for login/logout)
     const handleStorageChange = () => {
       checkLoginStatus();
     };
-
     window.addEventListener('storage', handleStorageChange);
-    
-    // Also check periodically (for same-tab updates)
-    const interval = setInterval(checkLoginStatus, 1000);
+    window.addEventListener('bizpulse:auth-changed', handleStorageChange);
 
     return () => {
       window.removeEventListener('storage', handleStorageChange);
-      clearInterval(interval);
+      window.removeEventListener('bizpulse:auth-changed', handleStorageChange);
     };
   }, []);
 
@@ -57,6 +50,7 @@ function App() {
             localStorage.setItem('userData', JSON.stringify(userData));
             localStorage.setItem('isLoggedIn', 'true');
             localStorage.setItem('userEmail', user.email || '');
+            window.dispatchEvent(new Event('bizpulse:auth-changed'));
             setIsLoggedIn(true);
           }
         } catch (error) {
@@ -66,6 +60,7 @@ function App() {
         localStorage.removeItem('isLoggedIn');
         localStorage.removeItem('userEmail');
         localStorage.removeItem('userData');
+        window.dispatchEvent(new Event('bizpulse:auth-changed'));
         setIsLoggedIn(false);
       }
     });

@@ -102,13 +102,11 @@ const DynamicSideBar = () => {
         };
 
         window.addEventListener('storage', handleStorageChange);
-
-        // Check periodically (for same-tab updates)
-        const interval = setInterval(updateSidebar, 2000);
+        window.addEventListener('bizpulse:auth-changed', handleStorageChange);
 
         return () => {
             window.removeEventListener('storage', handleStorageChange);
-            clearInterval(interval);
+            window.removeEventListener('bizpulse:auth-changed', handleStorageChange);
         };
     }, []);
 
