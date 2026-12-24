@@ -1,84 +1,106 @@
 .settings {
-    padding: 20px;
-    max-width: 800px;
+    padding: 2rem 2.5rem;
+    max-width: 860px;
     margin: 0 auto;
 }
 
 .settings h1 {
-    margin-bottom: 30px;
+    margin-bottom: 2rem;
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
     color: var(--text-primary);
 }
 
 .section {
     background: var(--bg-card);
-    padding: 25px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow);
+    padding: 1.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-sm);
 }
 
 .section h2 {
-    margin-bottom: 20px;
-    color: var(--text-secondary);
-    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
 .formGroup {
-    margin-bottom: 15px;
+    margin-bottom: 1rem;
 }
 
 .formGroup label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 0.35rem;
     font-weight: 500;
-    color: var(--text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary);
 }
 
 .formGroup input {
     width: 100%;
-    padding: 10px;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    font-size: 14px;
+    padding: 0.7rem 0.875rem;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
     background: var(--input-bg);
     color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formGroup input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .btnPrimary, .btnSecondary, .btnDanger {
-    padding: 10px 20px;
+    padding: 0.65rem 1.25rem;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    margin-right: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-right: 0.75rem;
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .btnPrimary {
-    background: #007bff;
-    color: white;
+    background: var(--accent);
+    color: var(--text-on-accent);
 }
 
 .btnPrimary:hover {
-    background: #0056b3;
+    opacity: 0.88;
+    transform: translateY(-1px);
 }
 
 .btnSecondary {
-    background: #28a745;
-    color: white;
+    background: var(--success-soft);
+    color: var(--success-text);
+    border: 1px solid var(--success);
 }
 
 .btnSecondary:hover {
-    background: #218838;
+    background: var(--success);
+    color: #0d1f14;
 }
 
 .btnDanger {
-    background: #dc3545;
-    color: white;
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border: 1px solid var(--danger);
 }
 
 .btnDanger:hover {
-    background: #c82333;
+    background: var(--danger);
+    color: white;
 }
 
 .actions {
@@ -118,8 +140,8 @@
 }
 
 .activeThemeCard {
-    border-color: #007bff !important;
-    box-shadow: 0 0 0 1px #007bff, 0 8px 20px rgba(0, 123, 255, 0.15) !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 20px var(--accent-soft) !important;
     background: var(--bg-card);
 }
 
@@ -215,12 +237,12 @@
 
 .themeLabel {
     font-weight: 600;
-    font-size: 0.9rem;
-    color: #475569;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
 }
 
 .activeThemeCard .themeLabel {
-    color: #007bff;
+    color: var(--accent);
 }
 
 /* Dark Mode Overrides for Settings cards background */
@@ -233,14 +255,14 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 [data-theme="dark"] .activeThemeCard {
-    border-color: #3b82f6 !important;
-    box-shadow: 0 0 0 1px #3b82f6, 0 8px 24px rgba(59, 130, 246, 0.25) !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 24px var(--accent-soft) !important;
     background: #1e293b;
 }
 [data-theme="dark"] .activeThemeCard .themeMeta {
-    background: rgba(59, 130, 246, 0.08);
+    background: var(--accent-soft);
 }
 [data-theme="dark"] .activeThemeCard .themeLabel {
-    color: #3b82f6;
+    color: var(--accent);
 }
 

@@ -6,7 +6,7 @@ const Dashboard = () => {
   const [stockData, setStockData] = useState([]);
   const [salesData, setSalesData] = useState([]);
   const [businessName, setBusinessName] = useState('');
-  const [currentUserId, setCurrentUserId] = useState('');
+  const [, setCurrentUserId] = useState('');
 
   useEffect(() => {
     // Load business name immediately

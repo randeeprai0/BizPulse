@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import Styles from '../styles/FuelSales.module.css'
+import { FaBoxOpen, FaGasPump, FaOilCan } from 'react-icons/fa'
 
 const FuelSales = () => {
-    const [userBusiness, setUserBusiness] = useState('');
+    const [, setUserBusiness] = useState('');
     const [salesData, setSalesData] = useState([]);
     const [timeRange, setTimeRange] = useState('today'); // 'today', 'week', 'month'
     const [selectedFuel, setSelectedFuel] = useState('all');
@@ -121,7 +122,7 @@ const FuelSales = () => {
                 tableRows.push({
                     date: item.date,
                     fuelType: 'Petrol',
-                    fuelIcon: '⛽',
+                    fuelIcon: <FaGasPump />,
                     liters: parseFloat(item.petrolLiters) || 0,
                     amount: parseFloat(item.petrolSales) || 0,
                     pricePerLiter: parseFloat(item.petrolLiters) > 0 ? 
@@ -134,7 +135,7 @@ const FuelSales = () => {
                 tableRows.push({
                     date: item.date,
                     fuelType: 'Diesel',
-                    fuelIcon: '🛢️',
+                    fuelIcon: <FaOilCan />,
                     liters: parseFloat(item.dieselLiters) || 0,
                     amount: parseFloat(item.dieselSales) || 0,
                     pricePerLiter: parseFloat(item.dieselLiters) > 0 ? 
@@ -147,7 +148,7 @@ const FuelSales = () => {
                 tableRows.push({
                     date: item.date,
                     fuelType: 'CNG',
-                    fuelIcon: '⛽',
+                    fuelIcon: <FaGasPump />,
                     liters: parseFloat(item.cngLiters) || 0,
                     amount: parseFloat(item.cngSales) || 0,
                     pricePerLiter: parseFloat(item.cngLiters) > 0 ? 
@@ -160,7 +161,7 @@ const FuelSales = () => {
                 tableRows.push({
                     date: item.date,
                     fuelType: 'Other',
-                    fuelIcon: '📦',
+                    fuelIcon: <FaBoxOpen />,
                     liters: 0,
                     amount: parseFloat(item.otherSales) || 0,
                     pricePerLiter: 0
@@ -205,8 +206,8 @@ const FuelSales = () => {
                     {displayData.map((stats, index) => (
                         <div key={index} className={Styles.summaryCard}>
                             <div className={Styles.cardIcon}>
-                                {stats.fuelType === 'Petrol' ? '⛽' : 
-                                 stats.fuelType === 'Diesel' ? '🛢️' : '⛽'}
+                                {stats.fuelType === 'Petrol' ? <FaGasPump /> : 
+                                 stats.fuelType === 'Diesel' ? <FaOilCan /> : <FaGasPump />}
                             </div>
                             <div className={Styles.cardContent}>
                                 <h3>{stats.fuelType} Sales</h3>

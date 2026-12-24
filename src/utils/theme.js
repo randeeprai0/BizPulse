@@ -18,8 +18,9 @@ export const applyTheme = (theme) => {
 };
 
 export const getTheme = () => {
-    if (typeof localStorage === 'undefined') return 'system';
-    return localStorage.getItem('theme') || 'system';
+    if (typeof localStorage === 'undefined') return 'light';
+    const storedTheme = localStorage.getItem('theme');
+    return storedTheme === 'dark' ? 'dark' : 'light';
 };
 
 export const setTheme = (newTheme) => {
@@ -38,19 +39,8 @@ export const initTheme = () => {
     const currentTheme = getTheme();
     applyTheme(currentTheme);
 
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    
+    // Theme selection is explicit; system preference must not silently change it.
     if (mediaQueryListener) {
-        mediaQuery.removeEventListener('change', mediaQueryListener);
+        mediaQueryListener = null;
     }
-
-    mediaQueryListener = () => {
-        const theme = getTheme();
-        if (theme === 'system') {
-            applyTheme('system');
-            window.dispatchEvent(new Event('themeChanged'));
-        }
-    };
-
-    mediaQuery.addEventListener('change', mediaQueryListener);
 };

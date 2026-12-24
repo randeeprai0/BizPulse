@@ -140,7 +140,7 @@ export async function syncUserBusinessSnapshot(userId, snapshot = {}) {
           if (item.id) {
             try {
               return updateBusinessItem(collectionName, userId, item.id, item);
-            } catch (error) {
+            } catch {
               return addBusinessItem(collectionName, userId, item);
             }
           }

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Styles from '../styles/BusinessNews.module.css';
+import { FaNewspaper, FaGasPump, FaStore, FaTools, FaUtensils } from 'react-icons/fa';
 
 const newsDatabase = {
     'petrol-pump': [
@@ -228,11 +229,11 @@ const BusinessNews = ({ businessType }) => {
 
     const getIcon = () => {
         switch (businessType) {
-            case 'petrol-pump': return '⛽';
-            case 'restaurant': return '🍽️';
-            case 'retail': return '🏪';
-            case 'service': return '🔧';
-            default: return '📰';
+            case 'petrol-pump': return <FaGasPump />;
+            case 'restaurant': return <FaUtensils />;
+            case 'retail': return <FaStore />;
+            case 'service': return <FaTools />;
+            default: return <FaNewspaper />;
         }
     };
 

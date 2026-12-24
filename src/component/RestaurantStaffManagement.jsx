@@ -3,7 +3,7 @@ import Styles from '../styles/RestaurantStaffManagement.module.css'
 
 const RestaurantStaffManagement = () => {
     const [staff, setStaff] = useState([]);
-    const [attendance, setAttendance] = useState([]);
+    const [, setAttendance] = useState([]);
     const [salaries, setSalaries] = useState([]);
     const [activeTab, setActiveTab] = useState('staff');
     const [newStaff, setNewStaff] = useState({
@@ -30,15 +30,8 @@ const RestaurantStaffManagement = () => {
         if (savedStaff) {
             setStaff(JSON.parse(savedStaff));
         } else {
-            // Sample staff data
-            const sampleStaff = [
-                { id: 1, name: 'Robert Chen', phone: '9876543210', email: 'robert@restaurant.com', role: 'chef', salary: 25000, joinDate: '2024-01-15', status: 'active' },
-                { id: 2, name: 'Maria Garcia', phone: '9876543211', email: 'maria@restaurant.com', role: 'waiter', salary: 15000, joinDate: '2024-02-01', status: 'active' },
-                { id: 3, name: 'James Wilson', phone: '9876543212', email: 'james@restaurant.com', role: 'manager', salary: 35000, joinDate: '2023-12-01', status: 'active' },
-                { id: 4, name: 'Lisa Anderson', phone: '9876543213', email: 'lisa@restaurant.com', role: 'waiter', salary: 15000, joinDate: '2024-03-01', status: 'active' },
-                { id: 5, name: 'David Kim', phone: '9876543214', email: 'david@restaurant.com', role: 'cleaner', salary: 12000, joinDate: '2024-01-20', status: 'active' }
-            ];
-            setStaff(sampleStaff);
+            setStaff([]);
+            localStorage.setItem('restaurantStaff', JSON.stringify([]));
         }
     };
 
@@ -49,8 +42,6 @@ const RestaurantStaffManagement = () => {
             setAttendance(parsedAttendance);
             
             // Also save to attendanceData for summary calculation
-            const today = new Date();
-            const currentMonth = today.toISOString().slice(0, 7);
             setAttendanceData(parsedAttendance);
         } else {
             // Generate sample attendance for current month
@@ -160,10 +151,6 @@ const RestaurantStaffManagement = () => {
         setAttendanceData(updatedAttendance);
         setAttendance(updatedAttendance);
         localStorage.setItem('restaurantAttendance', JSON.stringify(updatedAttendance));
-    };
-
-    const getAttendanceForDate = (date) => {
-        return attendanceData.filter(record => record.date === date);
     };
 
     const getStaffAttendance = (employeeId, month) => {

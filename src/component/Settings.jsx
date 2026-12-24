@@ -33,6 +33,17 @@ const Settings = () => {
         };
     }, []);
 
+    const formatBusinessType = (type) => {
+        const map = {
+            'petrol-pump': 'Petrol Pump',
+            'restaurant': 'Restaurant',
+            'retail': 'Retail Store',
+            'service': 'Service Center',
+            'multi-business': 'Multi-Business'
+        };
+        return map[type] || (type ? type.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : '');
+    };
+
     const handleProfileUpdate = (e) => {
         e.preventDefault();
         localStorage.setItem('userData', JSON.stringify(userData));
@@ -98,8 +109,9 @@ const Settings = () => {
                         <label>Business Type</label>
                         <input
                             type="text"
-                            value={userData.businessType}
-                            onChange={(e) => setUserData({...userData, businessType: e.target.value})}
+                            value={formatBusinessType(userData.businessType)}
+                            readOnly
+                            style={{ cursor: 'default', opacity: 0.7 }}
                         />
                     </div>
                     <button type="submit" className={Styles.btnPrimary}>Update Profile</button>

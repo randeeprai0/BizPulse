@@ -7,7 +7,6 @@ const RestaurantOrderManagement = () => {
     const [customers, setCustomers] = useState([]);
     const [menuItems, setMenuItems] = useState([]);
     const [activeTab, setActiveTab] = useState('all');
-    const [orderTypeFilter, setOrderTypeFilter] = useState('all');
     const [showNewOrderForm, setShowNewOrderForm] = useState(false);
     const [newOrder, setNewOrder] = useState({
         customerName: '',

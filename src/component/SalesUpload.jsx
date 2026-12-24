@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 import Styles from '../styles/SalesUpload.module.css'
 
 const SalesUpload = () => {
-    const navigate = useNavigate();
     const [userBusiness, setUserBusiness] = useState('');
     const [salesData, setSalesData] = useState({
         date: new Date().toISOString().split('T')[0],

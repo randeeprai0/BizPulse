@@ -4,7 +4,7 @@ import Styles from '../styles/CustomerManagement.module.css'
 const CustomerManagement = () => {
     const [customers, setCustomers] = useState([]);
     const [activeTab, setActiveTab] = useState('list');
-    const [businessName, setBusinessName] = useState('');
+    const [, setBusinessName] = useState('');
     const [currentUserId, setCurrentUserId] = useState('');
     const [newCustomer, setNewCustomer] = useState({
         name: '',

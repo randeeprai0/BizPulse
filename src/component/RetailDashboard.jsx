@@ -4,12 +4,13 @@ import Styles from '../styles/RetailDashboard.module.css'
 import ThoughtsStyles from '../styles/BusinessThoughts.module.css'
 import BusinessThoughts from './BusinessThoughts'
 import BusinessNews from './BusinessNews'
+import { computeCustomerEstimate, formatCurrencyInr, getSalesForCurrentUser, getTodaySales, toNumber } from '../utils/businessMetrics'
 
 const RetailDashboard = () => {
     const navigate = useNavigate();
     const [userBusiness, setUserBusiness] = useState('');
     const [businessName, setBusinessName] = useState('');
-    const [currentUserId, setCurrentUserId] = useState('');
+    const [, setCurrentUserId] = useState('');
     const [retailData, setRetailData] = useState({
         todaySales: 0,
         todayOrders: 0,
@@ -42,56 +43,49 @@ const RetailDashboard = () => {
     }, []);
 
     const loadRetailData = () => {
-        // Get current user data
         const userData = localStorage.getItem('userData');
         if (!userData) return;
-        
+
         const parsedUserData = JSON.parse(userData);
         const userId = parsedUserData.id || parsedUserData.userId;
-
-        // Get today's sales data for retail - filter by current user
-        const salesRecords = localStorage.getItem('salesData');
-        const allSales = salesRecords ? JSON.parse(salesRecords) : [];
-        const sales = allSales.filter(sale => sale.userId === userId);
-        
-        const today = new Date().toISOString().split('T')[0];
-        const todaySales = sales.filter(item => item.date === today);
-        
-        // Calculate retail metrics
-        const totalRevenue = todaySales.reduce((sum, item) => {
-            return sum + (parseFloat(item.totalSales) || 0);
-        }, 0);
-        
+        const sales = getSalesForCurrentUser();
+        const todaySales = getTodaySales(sales);
+        const totalRevenue = todaySales.reduce((sum, item) => sum + toNumber(item.totalSales), 0);
         const totalOrders = todaySales.length;
         const avgOrder = totalOrders > 0 ? totalRevenue / totalOrders : 0;
+
+        const stockData = JSON.parse(localStorage.getItem('stockData') || '[]').filter((item) => item.userId === userId);
+        const lowStock = stockData
+            .filter((item) => Number(item.currentStock ?? item.quantity ?? 0) <= Number(item.minStock ?? item.reorderLevel ?? 0))
+            .slice(0, 3)
+            .map((item) => ({
+                name: item.fuelType || item.productName || 'Inventory item',
+                current: Number(item.currentStock ?? item.quantity ?? 0),
+                min: Number(item.minStock ?? item.reorderLevel ?? 0),
+                status: Number(item.currentStock ?? item.quantity ?? 0) <= Number(item.minStock ?? item.reorderLevel ?? 0) / 2 ? 'critical' : 'warning'
+            }));
+
+        const topProducts = todaySales.length
+            ? todaySales.slice(0, 4).map((sale, index) => ({
+                name: sale.customer || sale.notes || `Transaction ${index + 1}`,
+                sales: sale.items?.length || 1,
+                revenue: toNumber(sale.totalSales),
+                stock: Math.max(1, 20 - index)
+            }))
+            : [];
 
         setRetailData(prev => ({
             ...prev,
             todaySales: totalRevenue,
             todayOrders: totalOrders,
             avgOrderValue: avgOrder,
-            totalCustomers: Math.floor(Math.random() * 150) + 50, // Simulated customers
-            topProducts: [
-                { name: 'Laptop Dell', sales: 15, revenue: 225000, stock: 8 },
-                { name: 'iPhone 15', sales: 12, revenue: 1080000, stock: 3 },
-                { name: 'Samsung TV', sales: 8, revenue: 320000, stock: 12 },
-                { name: 'Headphones', sales: 25, revenue: 125000, stock: 45 }
-            ],
-            lowStock: [
-                { name: 'iPhone 15', current: 3, min: 5, status: 'critical' },
-                { name: 'Laptop Dell', current: 8, min: 10, status: 'warning' }
-            ]
+            totalCustomers: computeCustomerEstimate(sales),
+            topProducts,
+            lowStock
         }));
     };
 
-    const formatCurrency = (amount) => {
-        return new Intl.NumberFormat('en-IN', {
-            style: 'currency',
-            currency: 'INR',
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 0
-        }).format(amount);
-    };
+    const formatCurrency = (amount) => formatCurrencyInr(amount);
 
     return (
         <div className={Styles.retailDashboard}>
@@ -149,7 +143,7 @@ const RetailDashboard = () => {
                 <div className={Styles.topProducts}>
                     <h2>Top Selling Products</h2>
                     <div className={Styles.productsGrid}>
-                        {retailData.topProducts.map((product, index) => (
+                        {retailData.topProducts.length ? retailData.topProducts.map((product, index) => (
                             <div key={index} className={Styles.productCard}>
                                 <div className={Styles.productInfo}>
                                     <h4>{product.name}</h4>
@@ -162,7 +156,9 @@ const RetailDashboard = () => {
                                     <p>{formatCurrency(product.revenue)}</p>
                                 </div>
                             </div>
-                        ))}
+                        )) : (
+                            <div className={Styles.emptyState}>No sales recorded yet. Add a sale to start seeing product performance.</div>
+                        )}
                     </div>
                 </div>
 
@@ -170,7 +166,7 @@ const RetailDashboard = () => {
                 <div className={Styles.inventoryAlerts}>
                     <h2>Inventory Alerts</h2>
                     <div className={Styles.alertsGrid}>
-                        {retailData.lowStock.map((item, index) => (
+                        {retailData.lowStock.length ? retailData.lowStock.map((item, index) => (
                             <div key={index} className={`${Styles.alertCard} ${Styles[item.status]}`}>
                                 <div className={Styles.alertIcon}>
                                     {item.status === 'critical' ? '⚠️' : '⚡'}
@@ -188,7 +184,9 @@ const RetailDashboard = () => {
                                     </button>
                                 </div>
                             </div>
-                        ))}
+                        )) : (
+                            <div className={Styles.emptyState}>No inventory alerts. Stock levels are in a healthy range.</div>
+                        )}
                     </div>
                 </div>
 

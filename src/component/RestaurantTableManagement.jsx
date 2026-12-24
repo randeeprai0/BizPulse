@@ -80,13 +80,6 @@ const RestaurantTableManagement = () => {
         saveTables(updatedTables);
     };
 
-    const assignOrderToTable = (tableId, orderId) => {
-        const updatedTables = tables.map(table => 
-            table.id === tableId ? { ...table, currentOrder: orderId, status: 'occupied' } : table
-        );
-        saveTables(updatedTables);
-    };
-
     const releaseTable = (tableId) => {
         const updatedTables = tables.map(table => 
             table.id === tableId ? { ...table, currentOrder: null, status: 'available' } : table
@@ -175,21 +168,6 @@ const RestaurantTableManagement = () => {
 
     const getAvailableTables = () => {
         return tables.filter(table => table.status === 'available');
-    };
-
-    const getTableStatus = (tableNumber, date, time) => {
-        // Check if table is reserved for the given date and time
-        const reservation = reservations.find(r => 
-            r.tableNumber === tableNumber && 
-            r.date === date && 
-            Math.abs(new Date(`2000-01-01 ${r.time}`).getHours() - new Date(`2000-01-01 ${time}`).getHours()) <= 1
-        );
-        
-        if (reservation) {
-            return { available: false, reason: `Reserved for ${reservation.customerName}` };
-        }
-        
-        return { available: true, reason: 'Available' };
     };
 
     const formatTime = (time) => {

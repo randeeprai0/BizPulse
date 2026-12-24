@@ -43,26 +43,27 @@
 
 .dropdown {
   padding: 0.75rem 1rem;
-  border: 2px solid #e2e8f0;
-  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
   background: var(--bg-card);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  color: #2d3748;
+  color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   min-width: 200px;
+  outline: none;
 }
 
 .dropdown:hover {
-  border-color: #667eea;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px var(--accent-soft);
 }
 
 .dropdown:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .controlGroup {
@@ -78,10 +79,12 @@
 
 .controlGroup select {
   padding: 0.5rem 1rem;
-  border: 2px solid var(--border-color);
-  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
   background: var(--bg-card);
+  color: var(--text-primary);
   cursor: pointer;
+  outline: none;
 }
 
 .reportSection {
@@ -103,10 +106,10 @@
 }
 
 .card {
-  background: var(--bg-app);
+  background: var(--bg-card-muted);
   padding: 1.5rem;
-  border-radius: 12px;
-  border-left: 4px solid #667eea;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--accent);
 }
 
 .card h3 {
@@ -216,7 +219,7 @@
 }
 
 .statRow:hover {
-  background: #e9ecef;
+  background: var(--bg-card-muted);
   transform: translateX(4px);
 }
 

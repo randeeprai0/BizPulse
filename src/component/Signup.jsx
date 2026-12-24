@@ -22,11 +22,11 @@ const Signup = () => {
     const [errors, setErrors] = useState({});
 
     const businessTypes = [
-        { value: 'petrol-pump', label: 'Petrol Pump', icon: '⛽' },
-        { value: 'restaurant', label: 'Restaurant', icon: '🍽️' },
-        { value: 'retail', label: 'Retail Store', icon: '🏪' },
-        { value: 'service', label: 'Service Center', icon: '🔧' },
-        { value: 'multi-business', label: 'Multi-Business', icon: '🏢' }
+        { value: 'petrol-pump', label: 'Petrol Pump' },
+        { value: 'restaurant', label: 'Restaurant' },
+        { value: 'retail', label: 'Retail Store' },
+        { value: 'service', label: 'Service Center' },
+        { value: 'multi-business', label: 'Multi-Business' }
     ];
 
     const handleInputChange = (e) => {
@@ -129,7 +129,7 @@ const Signup = () => {
             console.log('Signup - Stored userData:', userData);
             
             // Clear any existing data for fresh start
-            clearAllDataForNewUser(user.uid);
+            clearAllDataForNewUser();
             
             // Redirect to dashboard
             const getDashboardPath = (type) => {
@@ -159,7 +159,7 @@ const Signup = () => {
         }
     };
 
-    const clearAllDataForNewUser = (userId) => {
+    const clearAllDataForNewUser = () => {
         // Clear all localStorage data for fresh start for new user
         const keysToClear = [
             'restaurantOrders', 
@@ -292,7 +292,7 @@ const Signup = () => {
                             >
                                 {businessTypes.map(type => (
                                     <option key={type.value} value={type.value}>
-                                        {type.icon} {type.label}
+                                        {type.label}
                                     </option>
                                 ))}
                             </select>
